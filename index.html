@@ -37,8 +37,8 @@
   .hello { font-size: 13px; color: var(--muted); }
   .brand { font-family: var(--hand); font-size: 46px; line-height: 1; margin: 0; color: var(--ink); white-space: nowrap; }
   .brand span { color: var(--green); }
-  .all-projects { display: none; font-size: 13px; color: var(--muted); text-decoration: none; margin-bottom: 8px; }
-  .all-projects.show { display: inline-block; }
+  .all-projects { display: inline-block; font-size: 13px; font-weight: 600; color: var(--green); text-decoration: none; margin-bottom: 8px; }
+  .all-projects:hover { text-decoration: underline; }
 
   /* Metric / imperial switch */
   .units { display: flex; background: var(--soft); border-radius: 999px; padding: 4px; flex-shrink: 0; }
@@ -126,7 +126,7 @@
 </head>
 <body>
 <div class="wrap">
-  <a class="all-projects" id="allProjects" href="/">← All projects</a>
+  <a class="all-projects" href="https://scentlessalgar.github.io/">← All projects</a>
   <header>
     <div><div class="hello" id="hello">Hello</div><h1 class="brand">Lettuce <span>Eat</span></h1></div>
     <div class="units" role="group" aria-label="Units">
@@ -159,8 +159,6 @@ const hr = new Date().getHours();
 document.getElementById("hello").textContent = hr < 12 ? "Good morning" : hr < 18 ? "Good afternoon" : "Good evening";
 function pic(r) { return (typeof DISH_ART !== "undefined" && DISH_ART[r.id]) || r.emoji; }
 
-// Show "All projects" link only on the live portfolio site
-if (location.hostname.endsWith("github.io")) document.getElementById("allProjects").classList.add("show");
 
 // ---------- Number formatting ----------
 const FRACTIONS = [[0.25, "¼"], [0.33, "⅓"], [0.5, "½"], [0.67, "⅔"], [0.75, "¾"]];
