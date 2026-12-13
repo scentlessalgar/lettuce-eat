@@ -123,13 +123,87 @@
   .presets { display: flex; gap: 8px; flex-wrap: wrap; }
   .note { font-size: 13px; color: var(--muted); margin-top: 12px; }
   .note.warn { color: #b5482a; }
+
+  /* Shopping list */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    border: 0; border-radius: 999px; padding: 13px 20px; min-height: 48px;
+    font-size: 15px; font-weight: 700; cursor: pointer; background: var(--green); color: #fff;
+  }
+  .btn.ghost { background: var(--soft); color: var(--green); }
+  .btn.full { width: 100%; }
+  .btnrow { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .btnrow .btn { flex: 1 1 140px; }
+  .listhead { background: var(--main); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 14px; }
+  .listhead h2 { font-family: var(--hand); font-size: 42px; line-height: 1; margin: 0 0 4px; }
+  .listhead .sub { color: var(--muted); font-size: 14px; }
+  .progress { height: 8px; border-radius: 999px; background: rgba(63,107,58,.15); margin-top: 12px; overflow: hidden; }
+  .progress span { display: block; height: 100%; background: var(--green); border-radius: 999px; transition: width .2s; }
+  .shop { list-style: none; padding: 0; margin: 0; }
+  .shop li { border-bottom: 1px solid var(--soft); }
+  .shop li:last-child { border-bottom: 0; }
+  .tick {
+    width: 100%; display: flex; align-items: center; gap: 12px; border: 0; background: none;
+    padding: 11px 0; font: inherit; font-size: 16px; color: var(--ink); text-align: left; cursor: pointer;
+  }
+  .tick .box {
+    width: 26px; height: 26px; border-radius: 50%; border: 2px solid #c9d3c3; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; color: #fff; font-size: 15px;
+  }
+  .tick .ico { width: 24px; text-align: center; font-size: 19px; flex-shrink: 0; }
+  .tick.done .box { background: var(--green); border-color: var(--green); }
+  .tick.done .txt { text-decoration: line-through; color: #9aa59c; }
+  .tick.done .ico { opacity: .45; }
+  .tick .q { font-weight: 700; }
+  .mealtags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  .mealtag { font-size: 11px; font-weight: 600; color: var(--green); background: var(--soft); padding: 2px 8px; border-radius: 999px; }
+  .tick.done .mealtag { opacity: .5; }
+
+  /* Home */
+  .brandlink { color: inherit; text-decoration: none; }
+  .options { display: grid; gap: 12px; margin-top: 6px; }
+  .option {
+    display: flex; align-items: center; gap: 16px; border: 0; border-radius: var(--radius);
+    padding: 18px 20px; text-align: left; font: inherit; color: var(--ink); cursor: pointer;
+    background: var(--main); transition: transform .12s;
+  }
+  .option:hover { transform: translateY(-2px); }
+  .option.o2 { background: var(--starter); }
+  .option.o3 { background: var(--soft); cursor: default; }
+  .option.o3:hover { transform: none; }
+  .option .big { font-size: 40px; width: 52px; text-align: center; flex-shrink: 0; }
+  .option .t { display: block; font-family: var(--hand); font-size: 32px; line-height: 1; }
+  .option .d { display: block; font-size: 14px; color: var(--muted); margin-top: 6px; }
+  .soon { display: inline-block; font-family: "Plus Jakarta Sans", sans-serif; font-size: 11px; font-weight: 700; background: #fff; color: var(--green); padding: 3px 8px; border-radius: 999px; vertical-align: middle; margin-left: 6px; }
+
+  /* Picking a meal for the plan */
+  .pickbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--starter); border-radius: 18px; padding: 10px 14px; margin-bottom: 12px; font-size: 14px; font-weight: 600; }
+  .pickbar button { border: 0; background: #fff; border-radius: 999px; padding: 8px 12px; font-weight: 700; color: var(--green); cursor: pointer; }
+
+  /* Plan */
+  .daychips { display: flex; gap: 8px; flex-wrap: wrap; }
+  .day { background: var(--card); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 12px; box-shadow: var(--shadow); }
+  .day h4 { font-family: var(--hand); font-size: 28px; line-height: 1; margin: 0 0 10px; }
+  .meal { display: flex; align-items: center; gap: 10px; border-radius: 16px; padding: 6px 8px 6px 6px; margin-bottom: 8px; background: var(--main); }
+  .meal.starter { background: var(--starter); }
+  .meal.dessert { background: var(--dessert); }
+  .meal .mpic { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; font-size: 30px; flex-shrink: 0; }
+  .meal .mpic svg { width: 100%; height: 100%; }
+  .meal .mname { flex: 1; border: 0; background: none; text-align: left; font: inherit; font-weight: 700; color: var(--ink); cursor: pointer; padding: 6px 0; }
+  .meal .mname small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .meal .remove { border: 0; background: rgba(255,255,255,.7); width: 36px; height: 36px; border-radius: 50%; font-size: 18px; color: var(--muted); cursor: pointer; flex-shrink: 0; }
+  .addmeal { width: 100%; border: 2px dashed #d5dccf; background: none; border-radius: 16px; padding: 11px; font: inherit; font-weight: 700; color: var(--green); cursor: pointer; }
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff;
+    padding: 11px 18px; border-radius: 999px; font-size: 14px; font-weight: 600; box-shadow: var(--shadow);
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
   <a class="all-projects" href="https://scentlessalgar.github.io/">← All projects</a>
   <header>
-    <div><div class="hello" id="hello">Hello</div><h1 class="brand">Lettuce <span>Eat</span></h1></div>
+    <div><div class="hello" id="hello">Hello</div><h1 class="brand"><a class="brandlink" href="#/">Lettuce <span>Eat</span></a></h1></div>
     <div class="units" role="group" aria-label="Units">
       <button data-units="metric">Metric</button>
       <button data-units="imperial">Imperial</button>
@@ -314,10 +388,15 @@ function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<":
 function mins(r) { return r.prep + r.cook; }
 
 // ---------- Screens ----------
+function pickDate() { const m = location.hash.match(/[?&]pick=(\d{4}-\d{2}-\d{2})/); return m ? m[1] : null; }
 function renderList() {
   const app = document.getElementById("app");
   const found = RECIPES.filter(matches);
+  const picking = pickDate();
   app.innerHTML = `
+    ${picking
+      ? `<div class="pickbar"><span>Choose a meal for ${esc(dayName(picking, true))}</span><button id="cancelPick">Cancel</button></div>`
+      : `<button class="back" id="back">← Home</button>`}
     <label class="searchbox">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3f6b3a" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
       <input class="search" id="search" type="search" placeholder="Search recipes or ingredients" aria-label="Search" value="${esc(state.search)}">
@@ -343,7 +422,12 @@ function renderList() {
   });
   app.querySelectorAll("[data-course]").forEach(b => b.onclick = () => { state.course = b.dataset.course; renderList(); });
   app.querySelectorAll("[data-main]").forEach(b => b.onclick = () => { state.main = b.dataset.main; renderList(); });
-  app.querySelectorAll("[data-id]").forEach(b => b.onclick = () => { location.hash = "#/recipe/" + b.dataset.id; });
+  app.querySelectorAll("[data-id]").forEach(b => b.onclick = () => {
+    if (picking) { addToPlan(picking, b.dataset.id); location.hash = "#/plan"; }
+    else location.hash = "#/recipe/" + b.dataset.id;
+  });
+  if (picking) document.getElementById("cancelPick").onclick = () => { location.hash = "#/plan"; };
+  else document.getElementById("back").onclick = () => { location.hash = "#/"; };
 }
 
 function renderRecipe(r, keepScroll) {
@@ -352,23 +436,12 @@ function renderRecipe(r, keepScroll) {
   if (r.cook) tags.push("Cook " + r.cook + " min");
   if (r.veg) tags.push("Vegetarian");
   app.innerHTML = `
-    <button class="back" id="back">← All recipes</button>
+    <button class="back" id="back">← Back</button>
     <div class="hero ${r.course}"><div class="pic">${pic(r)}</div><h2>${esc(r.name)}</h2></div>
     <div class="tags">${tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
     <div class="panel">
       <h3>How many for?</h3>
-      <div class="people">
-        <div class="stepper"><span class="lbl">Adults</span>
-          <button data-step="adults:-1" ${state.adults <= 0 ? "disabled" : ""} aria-label="Fewer adults">−</button>
-          <span class="num">${state.adults}</span>
-          <button class="plus" data-step="adults:1" ${state.adults >= 20 ? "disabled" : ""} aria-label="More adults">+</button></div>
-        <div class="stepper"><span class="lbl">Kids<small>half portion</small></span>
-          <button data-step="kids:-1" ${state.kids <= 0 ? "disabled" : ""} aria-label="Fewer kids">−</button>
-          <span class="num">${state.kids}</span>
-          <button class="plus" data-step="kids:1" ${state.kids >= 20 ? "disabled" : ""} aria-label="More kids">+</button></div>
-      </div>
-      <div class="presets">${PRESETS.map(([label, a, k]) =>
-        `<button class="chip small ${state.adults === a && state.kids === k ? "on" : ""}" data-preset="${a}:${k}">${label}</button>`).join("")}</div>
+      ${peopleHTML()}
       <div class="note">The recipe makes ${r.serves} portions. You're cooking for ${peopleText()}${state.kids ? " (" + nice(portions()) + " portions)" : ""}.</div>
       ${portions() === 0 ? `<div class="note warn">Add at least one person to see amounts.</div>` : ""}
       ${r.bake && portions() ? `<div class="note">Bakes don't shrink well, so this makes whole trays: ${batches(r)} tray${batches(r) > 1 ? "s" : ""} of ${r.serves}.${batches(r) > 1 ? " Bake one tray at a time." : ""}</div>` : ""}
@@ -379,31 +452,326 @@ function renderRecipe(r, keepScroll) {
         const l = ingredientLine(i, portions() ? scaledQty(i, r) : null);
         return `<li><span class="ico">${iconFor(i.item)}</span><span>${l.q ? `<span class="q">${l.q}</span> ` : ""}${esc(l.text)}${i.cupboard ? `<span class="cup">cupboard</span>` : ""}</span></li>`;
       }).join("")}</ul>
+      ${portions() ? `<div class="btnrow"><button class="btn full" id="makeList">🛒 Make shopping list</button></div>` : ""}
     </div>
     <div class="panel">
       <h3>Method</h3>
       <ol class="steps">${r.steps.map(s => `<li>${esc(s).replace("{oven}", r.oven ? ovenText(r.oven) : "")}</li>`).join("")}</ol>
     </div>
   `;
-  document.getElementById("back").onclick = () => { location.hash = ""; };
-  app.querySelectorAll("[data-step]").forEach(b => b.onclick = () => {
-    const [who, by] = b.dataset.step.split(":");
-    state[who] = Math.min(20, Math.max(0, state[who] + Number(by)));
-    savePeople(); renderRecipe(r, true);
-  });
-  app.querySelectorAll("[data-preset]").forEach(b => b.onclick = () => {
-    const [a, k] = b.dataset.preset.split(":").map(Number);
-    state.adults = a; state.kids = k; savePeople(); renderRecipe(r, true);
-  });
+  document.getElementById("back").onclick = () => goBack("#/search");
+  const mk = document.getElementById("makeList");
+  if (mk) mk.onclick = () => { location.hash = "#/list?d=" + packList(buildList([{ r: r }], r.name, r.id)); };
+  bindPeople(() => renderRecipe(r, true));
   if (!keepScroll) window.scrollTo(0, 0);
 }
 function savePeople() { save("le-adults", String(state.adults)); save("le-kids", String(state.kids)); }
 
+// The "How many for?" counters, used on recipes and on the plan
+function peopleHTML() {
+  return `<div class="people">
+        <div class="stepper"><span class="lbl">Adults</span>
+          <button data-step="adults:-1" ${state.adults <= 0 ? "disabled" : ""} aria-label="Fewer adults">−</button>
+          <span class="num">${state.adults}</span>
+          <button class="plus" data-step="adults:1" ${state.adults >= 20 ? "disabled" : ""} aria-label="More adults">+</button></div>
+        <div class="stepper"><span class="lbl">Kids<small>half portion</small></span>
+          <button data-step="kids:-1" ${state.kids <= 0 ? "disabled" : ""} aria-label="Fewer kids">−</button>
+          <span class="num">${state.kids}</span>
+          <button class="plus" data-step="kids:1" ${state.kids >= 20 ? "disabled" : ""} aria-label="More kids">+</button></div>
+      </div>
+      <div class="presets">${PRESETS.map(([label, a, k]) =>
+        `<button class="chip small ${state.adults === a && state.kids === k ? "on" : ""}" data-preset="${a}:${k}">${label}</button>`).join("")}</div>`;
+}
+function bindPeople(redraw) {
+  document.querySelectorAll("#app [data-step]").forEach(b => b.onclick = () => {
+    const [who, by] = b.dataset.step.split(":");
+    state[who] = Math.min(20, Math.max(0, state[who] + Number(by)));
+    savePeople(); redraw();
+  });
+  document.querySelectorAll("#app [data-preset]").forEach(b => b.onclick = () => {
+    const [a, k] = b.dataset.preset.split(":").map(Number);
+    state.adults = a; state.kids = k; savePeople(); redraw();
+  });
+}
+
+// ---------- Shopping list ----------
+// The whole list travels inside the link, so whoever opens it sees exactly
+// what you sent - no account or database needed. Ticks are saved on each phone.
+// meals = [{ r: recipe }, ...]. Matching ingredients from different meals
+// add up into one line, tagged with every meal they're for.
+function buildList(meals, title, recipeId, fromPlan) {
+  // Meal names for the tags ("Chilli con carne ×2" if it's on twice)
+  const names = [], counts = {};
+  meals.forEach(({ r }) => { counts[r.id] = (counts[r.id] || 0) + 1; });
+  const order = [...new Set(meals.map(({ r }) => r.id))];
+  order.forEach(id => { const r = RECIPES.find(x => x.id === id); names.push(r.name + (counts[id] > 1 ? " ×" + counts[id] : "")); });
+
+  const lines = new Map();
+  meals.forEach(({ r }) => {
+    const f = factor(r);
+    r.ingredients.forEach(i => {
+      const u = i.unit || "";
+      let fam = u, amt = i.qty == null ? null : i.qty * f;
+      if (u === "kg") { fam = "g"; amt = amt * 1000; }
+      if (u === "l") { fam = "ml"; amt = amt * 1000; }
+      if (u === "tbsp") { fam = "tsp"; amt = amt * 3; }
+      const key = i.item.toLowerCase() + "|" + fam + "|" + (amt == null ? "x" : "");
+      if (!lines.has(key)) lines.set(key, { ing: i, fam: fam, amt: amt == null ? null : 0, tags: new Set() });
+      const line = lines.get(key);
+      if (amt != null) line.amt += amt;
+      line.tags.add(order.indexOf(r.id));
+    });
+  });
+
+  const out = { i: [], c: [] };
+  lines.forEach(line => {
+    const i = line.ing;
+    let unit = line.fam, q = line.amt;
+    if (q != null) {
+      if (unit === "tsp") {
+        if (q >= 3) { unit = "tbsp"; q = Math.max(0.5, roundTo(q / 3, 0.5)); } else q = Math.max(0.25, roundTo(q, 0.25));
+      } else if (unit !== "g" && unit !== "ml") {
+        q = Math.max(1, Math.ceil(q - 0.01));   // can't buy half an onion or half a tin
+      }
+    }
+    const l = ingredientLine({ unit: unit, item: i.item, plural: i.plural }, q);
+    (i.cupboard ? out.c : out.i).push([l.q, l.text, [...line.tags]]);
+  });
+  const data = { t: title, f: peopleText(), m: names, i: out.i, c: out.c };
+  if (recipeId) data.r = recipeId;
+  if (fromPlan) data.p = 1;
+  return data;
+}
+function packList(data) {
+  const bytes = new TextEncoder().encode(JSON.stringify(data));
+  let bin = ""; bytes.forEach(b => bin += String.fromCharCode(b));
+  return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function unpackList(code) {
+  try {
+    const bin = atob(code.replace(/-/g, "+").replace(/_/g, "/"));
+    const data = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, ch => ch.charCodeAt(0))));
+    return data && Array.isArray(data.i) ? data : null;
+  } catch (e) { return null; }
+}
+function shortKey(str) { let h = 0; for (const ch of str) h = (h * 31 + ch.charCodeAt(0)) | 0; return "le-ticks-" + h; }
+function toast(msg) {
+  const t = document.createElement("div"); t.className = "toast"; t.textContent = msg;
+  document.body.appendChild(t); setTimeout(() => t.remove(), 2200);
+}
+
+function renderShopList(code) {
+  const data = unpackList(code);
+  const app = document.getElementById("app");
+  if (!data) {
+    app.innerHTML = `<button class="back" id="back">← All recipes</button>
+      <div class="panel"><h3>Hmm, that list didn't open</h3><p>The link may have been cut short when it was copied. Ask for it to be sent again.</p></div>`;
+    document.getElementById("back").onclick = () => { location.hash = ""; };
+    return;
+  }
+  const key = shortKey(code);
+  let ticks; try { ticks = JSON.parse(load(key, "[]")); } catch (e) { ticks = []; }
+  const all = [...data.i.map((x, n) => ["i" + n, x]), ...(data.c || []).map((x, n) => ["c" + n, x])];
+  const done = all.filter(([id]) => ticks.includes(id)).length;
+  const meals = data.m || [];
+  const row = ([id, [q, text, tags]]) => `<li><button class="tick ${ticks.includes(id) ? "done" : ""}" data-tick="${id}">
+      <span class="box">${ticks.includes(id) ? "✓" : ""}</span><span class="ico">${iconFor(text)}</span>
+      <span><span class="txt">${q ? `<span class="q">${esc(q)}</span> ` : ""}${esc(text)}</span>
+      ${meals.length > 1 && tags && tags.length ? `<span class="mealtags">${tags.map(t => meals[t] ? `<span class="mealtag">${esc(meals[t])}</span>` : "").join("")}</span>` : ""}</span></button></li>`;
+  const recipe = RECIPES.find(x => x.id === data.r);
+
+  app.innerHTML = `
+    <button class="back" id="back">← Back</button>
+    <div class="listhead">
+      <h2>Shopping list</h2>
+      <div class="sub">${esc(data.t)} · for ${esc(data.f)}</div>
+      ${meals.length > 1 ? `<div class="sub" style="margin-top:4px">${meals.length} meals: ${meals.map(esc).join(", ")}</div>` : ""}
+      <div class="sub" style="margin-top:6px">${done} of ${all.length} ticked</div>
+      <div class="progress"><span style="width:${all.length ? Math.round(done / all.length * 100) : 0}%"></span></div>
+    </div>
+    <div class="panel">
+      <h3>To buy</h3>
+      <ul class="shop">${data.i.map((x, n) => row(["i" + n, x])).join("")}</ul>
+    </div>
+    ${data.c && data.c.length ? `<div class="panel">
+      <h3>Check the cupboard</h3>
+      <ul class="shop">${data.c.map((x, n) => row(["c" + n, x])).join("")}</ul>
+    </div>` : ""}
+    <div class="btnrow">
+      <button class="btn" id="share">Share list</button>
+      <button class="btn ghost" id="clear">Untick all</button>
+    </div>
+    <div class="note">Ticks are saved on this phone only. Anyone you send the list to gets their own copy to tick off.</div>
+  `;
+  document.getElementById("back").onclick = () => goBack(data.p ? "#/plan" : recipe ? "#/recipe/" + recipe.id : "#/");
+  app.querySelectorAll("[data-tick]").forEach(b => b.onclick = () => {
+    const id = b.dataset.tick;
+    ticks = ticks.includes(id) ? ticks.filter(x => x !== id) : [...ticks, id];
+    save(key, JSON.stringify(ticks));
+    const y = window.scrollY; renderShopList(code); window.scrollTo(0, y);
+  });
+  document.getElementById("clear").onclick = () => { save(key, "[]"); renderShopList(code); };
+  document.getElementById("share").onclick = async () => {
+    const url = location.href.split("#")[0] + "#/list?d=" + code;
+    const text = "Shopping list for " + data.t + " (" + data.f + ")";
+    if (navigator.share) {
+      try { await navigator.share({ title: "Lettuce Eat shopping list", text: text, url: url }); } catch (e) {}
+    } else {
+      try { await navigator.clipboard.writeText(text + "\n" + url); toast("Link copied. Paste it into a message"); }
+      catch (e) { prompt("Copy this link:", url); }
+    }
+  };
+}
+
+// ---------- Home ----------
+function renderHome() {
+  const plan = loadPlan();
+  const planned = plan ? Object.values(plan.meals).reduce((n, x) => n + x.length, 0) : 0;
+  document.getElementById("app").innerHTML = `
+    <div class="options">
+      <button class="option" id="goSearch">
+        <span class="big">🔎</span>
+        <span><span class="t">Find a recipe</span><span class="d">Search by dish or ingredient, set how many it's for, make a list.</span></span>
+      </button>
+      <button class="option o2" id="goPlan">
+        <span class="big">📅</span>
+        <span><span class="t">Plan my week</span><span class="d">${plan
+          ? esc(rangeText(plan)) + " · " + planned + " meal" + (planned === 1 ? "" : "s") + " planned"
+          : "Pick up to 7 days, add meals, get one shopping list."}</span></span>
+      </button>
+      <div class="option o3" aria-disabled="true">
+        <span class="big">🧺</span>
+        <span><span class="soon" style="margin:0 0 6px">Coming soon</span><span class="t">What can I make?</span><span class="d">Tell it what's in your fridge and it suggests a recipe.</span></span>
+      </div>
+    </div>`;
+  document.getElementById("goSearch").onclick = () => { location.hash = "#/search"; };
+  document.getElementById("goPlan").onclick = () => { location.hash = "#/plan"; };
+}
+
+// ---------- Week plan (saved on this device) ----------
+// Stored as { start: "2026-12-15", days: 5, meals: { "2026-12-15": ["chilli-con-carne"], ... } }
+function loadPlan() { try { return JSON.parse(load("le-plan", "null")); } catch (e) { return null; } }
+function savePlan(p) { save("le-plan", JSON.stringify(p)); }
+function isoDate(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function fromIso(s) { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); }
+function addDays(s, n) { const d = fromIso(s); d.setDate(d.getDate() + n); return isoDate(d); }
+function planDates(p) { return Array.from({ length: p.days }, (_, n) => addDays(p.start, n)); }
+function dayName(s, long) {
+  const d = fromIso(s), today = isoDate(new Date());
+  const label = d.toLocaleDateString("en-GB", long ? { weekday: "long", day: "numeric", month: "short" } : { weekday: "short", day: "numeric" });
+  if (s === today) return "Today · " + label;
+  if (s === addDays(today, 1)) return "Tomorrow · " + label;
+  return label;
+}
+function rangeText(p) {
+  const a = fromIso(p.start), b = fromIso(addDays(p.start, p.days - 1));
+  const f = d => d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+  return (p.days === 1 ? f(a) : f(a) + " – " + f(b)) + " · " + p.days + " day" + (p.days === 1 ? "" : "s");
+}
+function addToPlan(date, id) {
+  const p = loadPlan(); if (!p) return;
+  (p.meals[date] = p.meals[date] || []).push(id); savePlan(p);
+  const r = RECIPES.find(x => x.id === id); if (r) toast(r.name + " added");
+}
+
+let setup = null;   // the plan being set up (start day and number of days)
+function renderPlan(editing) {
+  const app = document.getElementById("app");
+  const plan = loadPlan();
+  if (!plan || editing) {
+    const today = isoDate(new Date());
+    if (!setup) setup = plan ? { start: plan.start, days: plan.days } : { start: today, days: 7 };
+    const starts = Array.from({ length: 7 }, (_, n) => addDays(today, n));
+    if (!starts.includes(setup.start)) setup.start = today;
+    app.innerHTML = `
+      <button class="back" id="back">← ${plan ? "Back to plan" : "Home"}</button>
+      <div class="listhead"><h2>Plan my week</h2><div class="sub">Pick when the plan starts and how many days it covers (up to 7).</div></div>
+      <div class="panel">
+        <h3>Start day</h3>
+        <div class="daychips">${starts.map(d => `<button class="chip small ${d === setup.start ? "on" : ""}" data-start="${d}">${esc(dayName(d).replace(" · ", ", "))}</button>`).join("")}</div>
+      </div>
+      <div class="panel">
+        <h3>How many days?</h3>
+        <div class="stepper">
+          <button data-days="-1" ${setup.days <= 1 ? "disabled" : ""} aria-label="Fewer days">−</button>
+          <span class="num">${setup.days}</span>
+          <button class="plus" data-days="1" ${setup.days >= 7 ? "disabled" : ""} aria-label="More days">+</button>
+        </div>
+        <div class="note">${esc(rangeText(setup))}</div>
+      </div>
+      <button class="btn full" id="savePlan">${plan ? "Update plan" : "Start planning"}</button>
+      ${plan ? `<div class="note">Meals on days outside the new dates will be removed.</div>` : ""}`;
+    app.querySelectorAll("[data-start]").forEach(b => b.onclick = () => { setup.start = b.dataset.start; renderPlan(true); });
+    app.querySelectorAll("[data-days]").forEach(b => b.onclick = () => { setup.days = Math.min(7, Math.max(1, setup.days + Number(b.dataset.days))); renderPlan(true); });
+    document.getElementById("back").onclick = () => { setup = null; if (plan) renderPlan(); else location.hash = "#/"; };
+    document.getElementById("savePlan").onclick = () => {
+      const p = { start: setup.start, days: setup.days, meals: {} };
+      planDates(p).forEach(d => { if (plan && plan.meals[d]) p.meals[d] = plan.meals[d]; });
+      savePlan(p); setup = null; renderPlan(); window.scrollTo(0, 0);
+    };
+    return;
+  }
+
+  const dates = planDates(plan);
+  const all = [];
+  dates.forEach(d => (plan.meals[d] || []).forEach(id => { const r = RECIPES.find(x => x.id === id); if (r) all.push({ r: r }); }));
+  app.innerHTML = `
+    <button class="back" id="back">← Home</button>
+    <div class="listhead">
+      <h2>My plan</h2>
+      <div class="sub">${esc(rangeText(plan))} · ${all.length} meal${all.length === 1 ? "" : "s"}</div>
+      <div class="btnrow" style="margin-top:10px"><button class="btn ghost" id="editDates">Change dates</button><button class="btn ghost" id="clearPlan">Start again</button></div>
+    </div>
+    <div class="panel">
+      <h3>How many for?</h3>
+      ${peopleHTML()}
+      <div class="note">Every meal in the plan is for ${esc(peopleText())}.</div>
+    </div>
+    ${dates.map(d => `
+      <div class="day">
+        <h4>${esc(dayName(d, true))}</h4>
+        ${(plan.meals[d] || []).map((id, n) => { const r = RECIPES.find(x => x.id === id); return r ? `
+          <div class="meal ${r.course}">
+            <div class="mpic">${pic(r)}</div>
+            <button class="mname" data-open="${r.id}">${esc(r.name)}<small>${COURSE_NAME[r.course]} · ${mins(r)} min</small></button>
+            <button class="remove" data-remove="${d}:${n}" aria-label="Remove ${esc(r.name)}">×</button>
+          </div>` : ""; }).join("")}
+        <button class="addmeal" data-add="${d}">+ Add a meal</button>
+      </div>`).join("")}
+    ${all.length ? `<button class="btn full" id="weekList">🛒 Make shopping list for the plan</button>` : `<div class="note">Add some meals, then make one shopping list for the lot.</div>`}`;
+  document.getElementById("back").onclick = () => { location.hash = "#/"; };
+  document.getElementById("editDates").onclick = () => { setup = null; renderPlan(true); };
+  document.getElementById("clearPlan").onclick = () => {
+    if (!all.length || confirm("Clear this plan and start again?")) { save("le-plan", "null"); setup = null; renderPlan(); }
+  };
+  app.querySelectorAll("[data-add]").forEach(b => b.onclick = () => {
+    state.search = ""; state.course = "all"; state.main = "all";   // start the search fresh
+    location.hash = "#/search?pick=" + b.dataset.add;
+  });
+  app.querySelectorAll("[data-open]").forEach(b => b.onclick = () => { location.hash = "#/recipe/" + b.dataset.open; });
+  app.querySelectorAll("[data-remove]").forEach(b => b.onclick = () => {
+    const [d, n] = b.dataset.remove.split(":"); const p = loadPlan();
+    p.meals[d].splice(Number(n), 1); if (!p.meals[d].length) delete p.meals[d];
+    savePlan(p); const y = window.scrollY; renderPlan(); window.scrollTo(0, y);
+  });
+  bindPeople(() => { const y = window.scrollY; renderPlan(); window.scrollTo(0, y); });
+  const wl = document.getElementById("weekList");
+  if (wl) wl.onclick = () => { location.hash = "#/list?d=" + packList(buildList(all, "Plan for " + rangeText(plan).split(" · ")[0], null, true)); };
+}
+
 // ---------- Which screen? (uses the web address, so the Back button works) ----------
+let moves = 0;   // how many screens we've moved through, so Back can step back
+function goBack(fallback) { if (moves > 0) history.back(); else location.hash = fallback; }
 function route() {
-  const m = location.hash.match(/^#\/recipe\/(.+)$/);
+  const h = location.hash;
+  const list = h.match(/^#\/list\?d=([A-Za-z0-9_-]+)/);
+  if (list) { renderShopList(list[1]); window.scrollTo(0, 0); return; }
+  const m = h.match(/^#\/recipe\/(.+)$/);
   const r = m && RECIPES.find(x => x.id === m[1]);
-  if (r) renderRecipe(r); else renderList();
+  if (r) return renderRecipe(r);
+  if (h.startsWith("#/search")) { renderList(); window.scrollTo(0, 0); return; }
+  if (h.startsWith("#/plan")) { setup = null; renderPlan(); window.scrollTo(0, 0); return; }
+  renderHome();
 }
 
 // ---------- Units switch ----------
@@ -414,7 +782,7 @@ document.querySelectorAll("[data-units]").forEach(b => b.onclick = () => {
   state.units = b.dataset.units; save("le-units", state.units); paintUnits(); route();
 });
 
-window.addEventListener("hashchange", route);
+window.addEventListener("hashchange", () => { moves++; route(); });
 paintUnits();
 route();
 </script>
