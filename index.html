@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lettuce Eat</title>
+<style>
+  :root {
+    --bg: #f7f1e6;
+    --card: #ffffff;
+    --ink: #2b2a26;
+    --muted: #7a7466;
+    --green: #2f5d3a;
+    --green-soft: #e3ece2;
+    --tomato: #d2502e;
+    --line: #e6ddcc;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px; line-height: 1.45;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 16px 16px 48px; }
+
+  /* Header */
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .brand { font-family: Georgia, "Times New Roman", serif; font-size: 28px; font-weight: 700; color: var(--green); margin: 0; }
+  .brand span { color: var(--tomato); }
+  .all-projects { display: none; font-size: 13px; color: var(--muted); text-decoration: none; margin-bottom: 6px; }
+  .all-projects.show { display: inline-block; }
+
+  /* Metric / imperial switch */
+  .units { display: flex; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+  .units button {
+    border: 0; background: none; padding: 6px 12px; border-radius: 999px;
+    font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer;
+  }
+  .units button.on { background: var(--green); color: #fff; }
+
+  /* Search + filters */
+  .search {
+    width: 100%; padding: 13px 16px; font-size: 16px; border-radius: var(--radius);
+    border: 1px solid var(--line); background: var(--card); outline: none;
+  }
+  .search:focus { border-color: var(--green); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .chip {
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    padding: 7px 13px; border-radius: 999px; font-size: 14px; cursor: pointer;
+  }
+  .chip.on { background: var(--green); border-color: var(--green); color: #fff; }
+  .chip.course.on { background: var(--tomato); border-color: var(--tomato); }
+  .count { color: var(--muted); font-size: 14px; margin: 16px 2px 8px; }
+
+  /* Recipe cards */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 14px; cursor: pointer; text-align: left; font: inherit; color: inherit;
+    display: flex; flex-direction: column; gap: 6px; transition: transform .1s;
+  }
+  .card:hover { transform: translateY(-2px); border-color: var(--green); }
+  .card .pic { font-size: 40px; line-height: 1; }
+  .card .name { font-weight: 700; }
+  .card .meta { font-size: 13px; color: var(--muted); }
+  .empty { text-align: center; color: var(--muted); padding: 40px 0; }
+
+  /* Recipe page */
+  .back {
+    border: 0; background: none; color: var(--green); font-size: 15px; font-weight: 600;
+    cursor: pointer; padding: 4px 0; margin-bottom: 8px;
+  }
+  .hero { display: flex; gap: 14px; align-items: center; margin-bottom: 6px; }
+  .hero .pic { font-size: 56px; }
+  .hero h2 { font-family: Georgia, serif; font-size: 26px; margin: 0; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 18px; }
+  .tag { background: var(--green-soft); color: var(--green); font-size: 13px; padding: 4px 10px; border-radius: 999px; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 14px; }
+  .panel h3 { margin: 0 0 10px; font-size: 17px; }
+  .ing { list-style: none; padding: 0; margin: 0; }
+  .ing li { padding: 7px 0; border-bottom: 1px dashed var(--line); }
+  .ing li:last-child { border-bottom: 0; }
+  .ing .q { font-weight: 700; }
+  .ing .cup { color: var(--muted); font-size: 12px; margin-left: 6px; }
+  ol.steps { margin: 0; padding-left: 22px; }
+  ol.steps li { margin-bottom: 10px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="all-projects" id="allProjects" href="/">← All projects</a>
+  <header>
+    <h1 class="brand">🥬 Lettuce <span>Eat</span></h1>
+    <div class="units" role="group" aria-label="Units">
+      <button data-units="metric">Metric</button>
+      <button data-units="imperial">Imperial</button>
+    </div>
+  </header>
+  <main id="app"></main>
+</div>
+
+<!-- The recipes live in their own file so they're easy to edit -->
+<script src="recipes.js"></script>
+<script>
+// ---------- Settings remembered on this device ----------
+function load(key, fallback) { try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; } }
+function save(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
+
+const state = {
+  units: load("le-units", "metric"),
+  search: "",
+  course: "all",
+  main: "all"
+};
+
+// Show "All projects" link only on the live portfolio site
+if (location.hostname.endsWith("github.io")) document.getElementById("allProjects").classList.add("show");
+
+// ---------- Number formatting ----------
+const FRACTIONS = [[0.25, "¼"], [0.33, "⅓"], [0.5, "½"], [0.67, "⅔"], [0.75, "¾"]];
+function nice(n) {
+  // Shows 1.5 as "1½", 0.25 as "¼" etc.
+  const whole = Math.floor(n + 0.001);
+  const rest = n - whole;
+  if (rest < 0.08) return String(whole);
+  if (rest > 0.92) return String(whole + 1);
+  let best = FRACTIONS[0];
+  for (const f of FRACTIONS) if (Math.abs(f[0] - rest) < Math.abs(best[0] - rest)) best = f;
+  return (whole ? whole : "") + best[1];
+}
+function roundTo(n, step) { return Math.round(n / step) * step; }
+
+// ---------- Turning one ingredient into words ----------
+// Returns { q: "500 g", text: "beef mince" }
+function amount(ing, qty) {
+  const u = ing.unit || "";
+  if (qty == null) return "";
+
+  // Weight
+  if (u === "g" || u === "kg") {
+    const g = u === "kg" ? qty * 1000 : qty;
+    if (state.units === "metric") {
+      if (g >= 1000) return (Math.round(g / 100) / 10) + " kg";
+      return (g >= 20 ? roundTo(g, 5) : Math.round(g)) + " g";
+    }
+    const oz = g / 28.35;
+    if (oz >= 15.5) {
+      const total = Math.round(oz), lb = Math.floor(total / 16), rem = total - lb * 16;
+      return lb + " lb" + (rem ? " " + rem + " oz" : "");
+    }
+    return nice(oz < 1 ? Math.max(0.25, roundTo(oz, 0.25)) : roundTo(oz, 0.5)) + " oz";
+  }
+
+  // Liquid
+  if (u === "ml" || u === "l") {
+    const ml = u === "l" ? qty * 1000 : qty;
+    if (state.units === "metric") {
+      if (ml >= 1000) return (Math.round(ml / 100) / 10) + " litre" + (ml > 1000 ? "s" : "");
+      return roundTo(ml, 5) + " ml";
+    }
+    const pints = ml / 568;
+    if (pints >= 0.9) {
+      const p = roundTo(pints, 0.25);
+      return nice(p) + " pint" + (p > 1 ? "s" : "");
+    }
+    return nice(Math.max(0.5, roundTo(ml / 28.4, 0.5))) + " fl oz";
+  }
+
+  // Spoons — same in both systems
+  if (u === "tsp" || u === "tbsp") return nice(qty) + " " + u;
+
+  // Tins, bunches, pinches
+  if (u) {
+    const plurals = { tin: "tins", bunch: "bunches", pinch: "pinches" };
+    return nice(qty) + " " + (qty > 1 ? (plurals[u] || u + "s") : u);
+  }
+
+  // Plain count, e.g. 2 onions
+  return nice(qty);
+}
+function ingredientLine(ing, qty) {
+  const isCount = !ing.unit && qty != null;
+  const name = isCount && qty > 1 && ing.plural ? ing.plural : ing.item;
+  return { q: amount(ing, qty), text: name };
+}
+
+// ---------- Oven temperature ----------
+const GAS = { 140: [275, 1], 150: [300, 2], 160: [325, 3], 170: [325, 3], 180: [350, 4], 190: [375, 5], 200: [400, 6], 210: [410, 6], 220: [425, 7], 230: [450, 8] };
+function ovenText(c) {
+  if (state.units === "metric") return c + "°C (" + (c - 20) + "°C fan)";
+  const g = GAS[c] || [Math.round((c * 9 / 5 + 32) / 25) * 25, "?"];
+  return g[0] + "°F / gas " + g[1];
+}
+
+// ---------- Search & filter ----------
+function matches(r) {
+  if (state.course !== "all" && r.course !== state.course) return false;
+  if (state.main === "veg" && !r.veg) return false;
+  if (state.main !== "all" && state.main !== "veg" && r.main !== state.main) return false;
+  const words = state.search.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length) return true;
+  const haystack = (r.name + " " + r.course + " " + (r.main || "") + (r.veg ? " vegetarian veggie" : "") + " " +
+    r.ingredients.map(i => i.item).join(" ")).toLowerCase();
+  return words.every(w => haystack.includes(w));
+}
+
+const COURSES = [["all", "All"], ["starter", "Starters"], ["main", "Mains"], ["dessert", "Desserts"]];
+const MAINS = [["all", "Any"], ["chicken", "Chicken"], ["beef", "Beef"], ["pork", "Pork"], ["fish", "Fish"], ["veg", "Vegetarian"]];
+const COURSE_NAME = { starter: "Starter", main: "Main", dessert: "Dessert" };
+
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function mins(r) { return r.prep + r.cook; }
+
+// ---------- Screens ----------
+function renderList() {
+  const app = document.getElementById("app");
+  const found = RECIPES.filter(matches);
+  app.innerHTML = `
+    <input class="search" id="search" type="search" placeholder="Search e.g. chicken fajitas, salmon, chocolate…" value="${esc(state.search)}">
+    <div class="row">${COURSES.map(([k, l]) => `<button class="chip course ${state.course === k ? "on" : ""}" data-course="${k}">${l}</button>`).join("")}</div>
+    <div class="row">${MAINS.map(([k, l]) => `<button class="chip ${state.main === k ? "on" : ""}" data-main="${k}">${l}</button>`).join("")}</div>
+    <div class="count">${found.length} recipe${found.length === 1 ? "" : "s"}</div>
+    ${found.length ? `<div class="grid">${found.map(r => `
+      <button class="card" data-id="${r.id}">
+        <div class="pic">${r.emoji}</div>
+        <div class="name">${esc(r.name)}</div>
+        <div class="meta">${COURSE_NAME[r.course]} · ${mins(r)} min</div>
+      </button>`).join("")}</div>`
+      : `<div class="empty">No recipes match. Try a different word or clear a filter.</div>`}
+  `;
+  const box = document.getElementById("search");
+  box.addEventListener("input", e => {
+    state.search = e.target.value;
+    const pos = box.selectionStart;
+    renderList();
+    const again = document.getElementById("search");
+    again.focus(); again.setSelectionRange(pos, pos);
+  });
+  app.querySelectorAll("[data-course]").forEach(b => b.onclick = () => { state.course = b.dataset.course; renderList(); });
+  app.querySelectorAll("[data-main]").forEach(b => b.onclick = () => { state.main = b.dataset.main; renderList(); });
+  app.querySelectorAll("[data-id]").forEach(b => b.onclick = () => { location.hash = "#/recipe/" + b.dataset.id; });
+}
+
+function renderRecipe(r) {
+  const app = document.getElementById("app");
+  const tags = [COURSE_NAME[r.course], "Serves " + r.serves, "Prep " + r.prep + " min"];
+  if (r.cook) tags.push("Cook " + r.cook + " min");
+  if (r.veg) tags.push("Vegetarian");
+  app.innerHTML = `
+    <button class="back" id="back">← All recipes</button>
+    <div class="hero"><div class="pic">${r.emoji}</div><h2>${esc(r.name)}</h2></div>
+    <div class="tags">${tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+    <div class="panel">
+      <h3>Ingredients</h3>
+      <ul class="ing">${r.ingredients.map(i => {
+        const l = ingredientLine(i, i.qty);
+        return `<li>${l.q ? `<span class="q">${l.q}</span> ` : ""}${esc(l.text)}${i.cupboard ? `<span class="cup">cupboard</span>` : ""}</li>`;
+      }).join("")}</ul>
+    </div>
+    <div class="panel">
+      <h3>Method</h3>
+      <ol class="steps">${r.steps.map(s => `<li>${esc(s).replace("{oven}", r.oven ? ovenText(r.oven) : "")}</li>`).join("")}</ol>
+    </div>
+  `;
+  document.getElementById("back").onclick = () => { location.hash = ""; };
+  window.scrollTo(0, 0);
+}
+
+// ---------- Which screen? (uses the web address, so the Back button works) ----------
+function route() {
+  const m = location.hash.match(/^#\/recipe\/(.+)$/);
+  const r = m && RECIPES.find(x => x.id === m[1]);
+  if (r) renderRecipe(r); else renderList();
+}
+
+// ---------- Units switch ----------
+function paintUnits() {
+  document.querySelectorAll("[data-units]").forEach(b => b.classList.toggle("on", b.dataset.units === state.units));
+}
+document.querySelectorAll("[data-units]").forEach(b => b.onclick = () => {
+  state.units = b.dataset.units; save("le-units", state.units); paintUnits(); route();
+});
+
+window.addEventListener("hashchange", route);
+paintUnits();
+route();
+</script>
+</body>
+</html>
