@@ -4,95 +4,129 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lettuce Eat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f7f1e6;
+    --bg: #fbfaf5;
     --card: #ffffff;
-    --ink: #2b2a26;
-    --muted: #7a7466;
-    --green: #2f5d3a;
-    --green-soft: #e3ece2;
-    --tomato: #d2502e;
-    --line: #e6ddcc;
-    --radius: 14px;
+    --ink: #26332a;
+    --muted: #5b675d;
+    --green: #3f6b3a;
+    --soft: #eef2e8;
+    --starter: #ffe9de;
+    --main: #e4f0dc;
+    --dessert: #fff4cf;
+    --shadow: 0 6px 20px rgba(38, 51, 42, .07);
+    --radius: 24px;
+    --hand: "Caveat", cursive;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0; background: var(--bg); color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: "Plus Jakarta Sans", -apple-system, "Segoe UI", Roboto, sans-serif;
     font-size: 16px; line-height: 1.45;
   }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 16px 16px 48px; }
+  button { font-family: inherit; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 18px 18px 48px; }
 
   /* Header */
-  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-  .brand { font-family: Georgia, "Times New Roman", serif; font-size: 28px; font-weight: 700; color: var(--green); margin: 0; }
-  .brand span { color: var(--tomato); }
-  .all-projects { display: none; font-size: 13px; color: var(--muted); text-decoration: none; margin-bottom: 6px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+  .hello { font-size: 13px; color: var(--muted); }
+  .brand { font-family: var(--hand); font-size: 46px; line-height: 1; margin: 0; color: var(--ink); white-space: nowrap; }
+  .brand span { color: var(--green); }
+  .all-projects { display: none; font-size: 13px; color: var(--muted); text-decoration: none; margin-bottom: 8px; }
   .all-projects.show { display: inline-block; }
 
   /* Metric / imperial switch */
-  .units { display: flex; background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+  .units { display: flex; background: var(--soft); border-radius: 999px; padding: 4px; flex-shrink: 0; }
   .units button {
-    border: 0; background: none; padding: 6px 12px; border-radius: 999px;
-    font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer;
+    border: 0; background: none; padding: 7px 11px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; color: var(--muted); cursor: pointer;
   }
-  .units button.on { background: var(--green); color: #fff; }
+  .units button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
 
   /* Search + filters */
-  .search {
-    width: 100%; padding: 13px 16px; font-size: 16px; border-radius: var(--radius);
-    border: 1px solid var(--line); background: var(--card); outline: none;
+  .searchbox {
+    display: flex; align-items: center; gap: 10px; background: var(--card);
+    border-radius: 18px; padding: 0 16px; box-shadow: var(--shadow);
   }
-  .search:focus { border-color: var(--green); }
+  .search {
+    flex: 1; border: 0; outline: none; background: none; padding: 15px 0;
+    font: inherit; font-size: 16px; color: var(--ink);
+  }
   .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
   .chip {
-    border: 1px solid var(--line); background: var(--card); color: var(--ink);
-    padding: 7px 13px; border-radius: 999px; font-size: 14px; cursor: pointer;
+    border: 0; background: var(--soft); color: var(--ink);
+    padding: 9px 15px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer;
   }
-  .chip.on { background: var(--green); border-color: var(--green); color: #fff; }
-  .chip.course.on { background: var(--tomato); border-color: var(--tomato); }
-  .count { color: var(--muted); font-size: 14px; margin: 16px 2px 8px; }
+  .chip.c-starter { background: var(--starter); }
+  .chip.c-main { background: var(--main); }
+  .chip.c-dessert { background: var(--dessert); }
+  .chip.on { background: var(--green); color: #fff; }
+  .chip.small { padding: 7px 12px; font-size: 13px; }
+  .count { font-family: var(--hand); font-size: 30px; margin: 18px 2px 8px; }
 
   /* Recipe cards */
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
   .card {
-    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
-    padding: 14px; cursor: pointer; text-align: left; font: inherit; color: inherit;
-    display: flex; flex-direction: column; gap: 6px; transition: transform .1s;
+    border: 0; border-radius: var(--radius); padding: 10px 14px 14px; cursor: pointer;
+    text-align: left; font: inherit; color: inherit; background: var(--main);
+    display: flex; flex-direction: column; gap: 4px; transition: transform .12s;
   }
-  .card:hover { transform: translateY(-2px); border-color: var(--green); }
-  .card .pic { font-size: 40px; line-height: 1; }
-  .card .name { font-weight: 700; }
-  .card .meta { font-size: 13px; color: var(--muted); }
+  .card.starter { background: var(--starter); }
+  .card.dessert { background: var(--dessert); }
+  .card:hover { transform: translateY(-3px); }
+  .pic { width: 96px; height: 96px; align-self: center; display: flex; align-items: center; justify-content: center; font-size: 56px; }
+  .pic svg { width: 100%; height: 100%; }
+  .card .name { font-weight: 700; font-size: 15px; line-height: 1.25; }
+  .card .meta { font-size: 12px; color: var(--muted); }
   .empty { text-align: center; color: var(--muted); padding: 40px 0; }
 
   /* Recipe page */
   .back {
-    border: 0; background: none; color: var(--green); font-size: 15px; font-weight: 600;
-    cursor: pointer; padding: 4px 0; margin-bottom: 8px;
+    border: 0; background: none; color: var(--green); font-size: 15px; font-weight: 700;
+    cursor: pointer; padding: 4px 0; margin-bottom: 4px;
   }
-  .hero { display: flex; gap: 14px; align-items: center; margin-bottom: 6px; }
-  .hero .pic { font-size: 56px; }
-  .hero h2 { font-family: Georgia, serif; font-size: 26px; margin: 0; }
-  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 18px; }
-  .tag { background: var(--green-soft); color: var(--green); font-size: 13px; padding: 4px 10px; border-radius: 999px; }
-  .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 14px; }
-  .panel h3 { margin: 0 0 10px; font-size: 17px; }
+  .hero { display: flex; gap: 14px; align-items: center; border-radius: var(--radius); padding: 12px 16px; background: var(--main); }
+  .hero.starter { background: var(--starter); }
+  .hero.dessert { background: var(--dessert); }
+  .hero .pic { width: 120px; height: 120px; font-size: 72px; flex-shrink: 0; }
+  .hero h2 { font-family: var(--hand); font-size: 44px; line-height: 1; margin: 0; }
+  .tags { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0 16px; }
+  .tag { background: var(--soft); color: var(--green); font-size: 13px; font-weight: 600; padding: 5px 11px; border-radius: 999px; }
+  .panel { background: var(--card); border-radius: var(--radius); padding: 16px 20px; margin-bottom: 14px; box-shadow: var(--shadow); }
+  .panel h3 { font-family: var(--hand); font-size: 32px; line-height: 1; margin: 0 0 12px; font-weight: 700; }
   .ing { list-style: none; padding: 0; margin: 0; }
-  .ing li { padding: 7px 0; border-bottom: 1px dashed var(--line); }
+  .ing li { padding: 8px 0; border-bottom: 1px solid var(--soft); display: flex; gap: 10px; align-items: center; }
   .ing li:last-child { border-bottom: 0; }
+  .ing .ico { width: 26px; text-align: center; font-size: 20px; flex-shrink: 0; }
   .ing .q { font-weight: 700; }
-  .ing .cup { color: var(--muted); font-size: 12px; margin-left: 6px; }
+  .ing .cup { color: var(--muted); font-size: 11px; font-weight: 600; margin-left: 6px; background: var(--soft); padding: 2px 7px; border-radius: 999px; }
   ol.steps { margin: 0; padding-left: 22px; }
   ol.steps li { margin-bottom: 10px; }
+  ol.steps li::marker { color: var(--green); font-weight: 700; }
+  .people { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 12px; }
+  .stepper { display: flex; align-items: center; gap: 10px; }
+  .stepper .lbl { font-weight: 700; min-width: 84px; }
+  .stepper .lbl small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+  .stepper button {
+    width: 44px; height: 44px; border-radius: 50%; border: 0;
+    background: var(--soft); font-size: 22px; line-height: 1; cursor: pointer; color: var(--green);
+  }
+  .stepper button.plus { background: var(--green); color: #fff; }
+  .stepper button:disabled { opacity: .35; cursor: default; }
+  .stepper .num { font-size: 20px; font-weight: 700; min-width: 22px; text-align: center; }
+  .presets { display: flex; gap: 8px; flex-wrap: wrap; }
+  .note { font-size: 13px; color: var(--muted); margin-top: 12px; }
+  .note.warn { color: #b5482a; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <a class="all-projects" id="allProjects" href="/">← All projects</a>
   <header>
-    <h1 class="brand">🥬 Lettuce <span>Eat</span></h1>
+    <div><div class="hello" id="hello">Hello</div><h1 class="brand">Lettuce <span>Eat</span></h1></div>
     <div class="units" role="group" aria-label="Units">
       <button data-units="metric">Metric</button>
       <button data-units="imperial">Imperial</button>
@@ -103,6 +137,7 @@
 
 <!-- The recipes live in their own file so they're easy to edit -->
 <script src="recipes.js"></script>
+<script src="dishes.js"></script>
 <script>
 // ---------- Settings remembered on this device ----------
 function load(key, fallback) { try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; } }
@@ -110,10 +145,17 @@ function save(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
 
 const state = {
   units: load("le-units", "metric"),
+  adults: Number(load("le-adults", "2")),
+  kids: Number(load("le-kids", "0")),
   search: "",
   course: "all",
   main: "all"
 };
+
+// Greeting by time of day
+const hr = new Date().getHours();
+document.getElementById("hello").textContent = hr < 12 ? "Good morning" : hr < 18 ? "Good afternoon" : "Good evening";
+function pic(r) { return (typeof DISH_ART !== "undefined" && DISH_ART[r.id]) || r.emoji; }
 
 // Show "All projects" link only on the live portfolio site
 if (location.hostname.endsWith("github.io")) document.getElementById("allProjects").classList.add("show");
@@ -169,6 +211,7 @@ function amount(ing, qty) {
   }
 
   // Spoons — same in both systems
+  if (u === "tbsp" && qty < 1) return nice(Math.max(0.25, roundTo(qty * 3, 0.25))) + " tsp";
   if (u === "tsp" || u === "tbsp") return nice(qty) + " " + u;
 
   // Tins, bunches, pinches
@@ -184,6 +227,62 @@ function ingredientLine(ing, qty) {
   const isCount = !ing.unit && qty != null;
   const name = isCount && qty > 1 && ing.plural ? ing.plural : ing.item;
   return { q: amount(ing, qty), text: name };
+}
+
+// ---------- How many for? ----------
+// A child eats half an adult portion.
+const PRESETS = [
+  ["Just me", 1, 0],
+  ["A couple", 2, 0],
+  ["Family of 4", 2, 2],
+  ["4 adults", 4, 0]
+];
+function portions() { return state.adults + state.kids * 0.5; }
+// Bakes (like brownies) are made in whole trays: 1 tray up to 12 people, 2 trays up to 24...
+function batches(r) { return Math.max(1, Math.ceil(portions() / r.serves - 0.001)); }
+function factor(r) { return r.bake ? batches(r) : portions() / r.serves; }
+function scaledQty(ing, r) {
+  if (ing.qty == null) return null;
+  const q = ing.qty * factor(r);
+  const u = ing.unit || "";
+  if (u === "g" || u === "kg" || u === "ml" || u === "l") return q;   // rounded when shown
+  if (u === "tsp" || u === "tbsp") return Math.max(0.25, roundTo(q, 0.25));
+  // (tbsp under 1 is turned into tsp when shown)
+  if (ing.whole) return Math.max(1, Math.ceil(q - 0.1));             // eggs, tortillas: whole ones only
+  return Math.max(0.5, roundTo(q, 0.5));                              // onions, tins: to the nearest half
+}
+function peopleText() {
+  const parts = [];
+  if (state.adults) parts.push(state.adults + " adult" + (state.adults === 1 ? "" : "s"));
+  if (state.kids) parts.push(state.kids + " kid" + (state.kids === 1 ? "" : "s"));
+  return parts.join(" + ") || "nobody";
+}
+
+// ---------- Ingredient icons ----------
+// First match wins, so more specific words come first.
+const ICONS = [
+  ["coconut", "🥥"], ["peanut", "🥜"], ["curry paste", "🫙"], ["stock", "🍲"],
+  ["chicken", "🍗"], ["mince", "🥩"], ["pork fillet", "🥩"], ["sausage", "🌭"],
+  ["salmon", "🐟"], ["prawn", "🦐"], ["egg noodle", "🍜"], ["egg", "🥚"],
+  ["cheddar", "🧀"], ["parmesan", "🧀"], ["cheese", "🧀"], ["butter bean", "🫘"], ["butter", "🧈"],
+  ["custard", "🍮"], ["milk", "🥛"], ["cream", "🥛"], ["crème", "🥛"],
+  ["garlic", "🧄"], ["onion", "🧅"], ["carrot", "🥕"], ["celery", "🥬"], ["leek", "🥬"],
+  ["potato", "🥔"], ["chopped tomatoes", "🥫"], ["tomato purée", "🥫"], ["ketchup", "🥫"], ["tomato", "🍅"],
+  ["chilli powder", "🧂"], ["sweet chilli", "🌶️"], ["pepper (", "🫑"], ["red pepper", "🫑"],
+  ["mushroom", "🍄"], ["lettuce", "🥬"], ["spinach", "🥬"], ["broccoli", "🥦"], ["green bean", "🫛"],
+  ["cucumber", "🥒"], ["lemon", "🍋"], ["lime", "🍋"], ["apple", "🍏"], ["strawberr", "🍓"], ["raspberr", "🍓"],
+  ["ginger", "🫚"], ["basil", "🌿"], ["parsley", "🌿"], ["coriander", "🌿"],
+  ["rice", "🍚"], ["spaghetti", "🍝"], ["noodle", "🍜"], ["tortilla", "🫓"],
+  ["ciabatta", "🥖"], ["loaf", "🥖"], ["sourdough", "🍞"], ["flour", "🌾"],
+  ["chocolate", "🍫"], ["cocoa", "🍫"], ["honey", "🍯"], ["meringue", "🍥"], ["sugar", "🍬"],
+  ["wine", "🍷"], ["chickpea", "🫘"], ["bean", "🫘"], ["oil", "🫒"],
+  ["vinegar", "🍶"], ["sauce", "🍶"], ["mayonnaise", "🫙"], ["skewer", "🍢"],
+  ["salt", "🧂"], ["paprika", "🧂"], ["cumin", "🧂"], ["cinnamon", "🧂"], ["oregano", "🧂"], ["powder", "🧂"]
+];
+function iconFor(item) {
+  const t = item.toLowerCase();
+  const hit = ICONS.find(([word]) => t.includes(word));
+  return hit ? hit[1] : "🛒";
 }
 
 // ---------- Oven temperature ----------
@@ -218,13 +317,16 @@ function renderList() {
   const app = document.getElementById("app");
   const found = RECIPES.filter(matches);
   app.innerHTML = `
-    <input class="search" id="search" type="search" placeholder="Search e.g. chicken fajitas, salmon, chocolate…" value="${esc(state.search)}">
-    <div class="row">${COURSES.map(([k, l]) => `<button class="chip course ${state.course === k ? "on" : ""}" data-course="${k}">${l}</button>`).join("")}</div>
-    <div class="row">${MAINS.map(([k, l]) => `<button class="chip ${state.main === k ? "on" : ""}" data-main="${k}">${l}</button>`).join("")}</div>
+    <label class="searchbox">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3f6b3a" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input class="search" id="search" type="search" placeholder="Search recipes or ingredients" aria-label="Search" value="${esc(state.search)}">
+    </label>
+    <div class="row">${COURSES.map(([k, l]) => `<button class="chip c-${k} ${state.course === k ? "on" : ""}" data-course="${k}">${l}</button>`).join("")}</div>
+    <div class="row">${MAINS.map(([k, l]) => `<button class="chip small ${state.main === k ? "on" : ""}" data-main="${k}">${l}</button>`).join("")}</div>
     <div class="count">${found.length} recipe${found.length === 1 ? "" : "s"}</div>
     ${found.length ? `<div class="grid">${found.map(r => `
-      <button class="card" data-id="${r.id}">
-        <div class="pic">${r.emoji}</div>
+      <button class="card ${r.course}" data-id="${r.id}">
+        <div class="pic">${pic(r)}</div>
         <div class="name">${esc(r.name)}</div>
         <div class="meta">${COURSE_NAME[r.course]} · ${mins(r)} min</div>
       </button>`).join("")}</div>`
@@ -243,20 +345,38 @@ function renderList() {
   app.querySelectorAll("[data-id]").forEach(b => b.onclick = () => { location.hash = "#/recipe/" + b.dataset.id; });
 }
 
-function renderRecipe(r) {
+function renderRecipe(r, keepScroll) {
   const app = document.getElementById("app");
-  const tags = [COURSE_NAME[r.course], "Serves " + r.serves, "Prep " + r.prep + " min"];
+  const tags = [COURSE_NAME[r.course], "Prep " + r.prep + " min"];
   if (r.cook) tags.push("Cook " + r.cook + " min");
   if (r.veg) tags.push("Vegetarian");
   app.innerHTML = `
     <button class="back" id="back">← All recipes</button>
-    <div class="hero"><div class="pic">${r.emoji}</div><h2>${esc(r.name)}</h2></div>
+    <div class="hero ${r.course}"><div class="pic">${pic(r)}</div><h2>${esc(r.name)}</h2></div>
     <div class="tags">${tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+    <div class="panel">
+      <h3>How many for?</h3>
+      <div class="people">
+        <div class="stepper"><span class="lbl">Adults</span>
+          <button data-step="adults:-1" ${state.adults <= 0 ? "disabled" : ""} aria-label="Fewer adults">−</button>
+          <span class="num">${state.adults}</span>
+          <button class="plus" data-step="adults:1" ${state.adults >= 20 ? "disabled" : ""} aria-label="More adults">+</button></div>
+        <div class="stepper"><span class="lbl">Kids<small>half portion</small></span>
+          <button data-step="kids:-1" ${state.kids <= 0 ? "disabled" : ""} aria-label="Fewer kids">−</button>
+          <span class="num">${state.kids}</span>
+          <button class="plus" data-step="kids:1" ${state.kids >= 20 ? "disabled" : ""} aria-label="More kids">+</button></div>
+      </div>
+      <div class="presets">${PRESETS.map(([label, a, k]) =>
+        `<button class="chip small ${state.adults === a && state.kids === k ? "on" : ""}" data-preset="${a}:${k}">${label}</button>`).join("")}</div>
+      <div class="note">The recipe makes ${r.serves} portions. You're cooking for ${peopleText()}${state.kids ? " (" + nice(portions()) + " portions)" : ""}.</div>
+      ${portions() === 0 ? `<div class="note warn">Add at least one person to see amounts.</div>` : ""}
+      ${r.bake && portions() ? `<div class="note">Bakes don't shrink well, so this makes whole trays: ${batches(r)} tray${batches(r) > 1 ? "s" : ""} of ${r.serves}.${batches(r) > 1 ? " Bake one tray at a time." : ""}</div>` : ""}
+    </div>
     <div class="panel">
       <h3>Ingredients</h3>
       <ul class="ing">${r.ingredients.map(i => {
-        const l = ingredientLine(i, i.qty);
-        return `<li>${l.q ? `<span class="q">${l.q}</span> ` : ""}${esc(l.text)}${i.cupboard ? `<span class="cup">cupboard</span>` : ""}</li>`;
+        const l = ingredientLine(i, portions() ? scaledQty(i, r) : null);
+        return `<li><span class="ico">${iconFor(i.item)}</span><span>${l.q ? `<span class="q">${l.q}</span> ` : ""}${esc(l.text)}${i.cupboard ? `<span class="cup">cupboard</span>` : ""}</span></li>`;
       }).join("")}</ul>
     </div>
     <div class="panel">
@@ -265,8 +385,18 @@ function renderRecipe(r) {
     </div>
   `;
   document.getElementById("back").onclick = () => { location.hash = ""; };
-  window.scrollTo(0, 0);
+  app.querySelectorAll("[data-step]").forEach(b => b.onclick = () => {
+    const [who, by] = b.dataset.step.split(":");
+    state[who] = Math.min(20, Math.max(0, state[who] + Number(by)));
+    savePeople(); renderRecipe(r, true);
+  });
+  app.querySelectorAll("[data-preset]").forEach(b => b.onclick = () => {
+    const [a, k] = b.dataset.preset.split(":").map(Number);
+    state.adults = a; state.kids = k; savePeople(); renderRecipe(r, true);
+  });
+  if (!keepScroll) window.scrollTo(0, 0);
 }
+function savePeople() { save("le-adults", String(state.adults)); save("le-kids", String(state.kids)); }
 
 // ---------- Which screen? (uses the web address, so the Back button works) ----------
 function route() {

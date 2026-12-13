@@ -7,6 +7,7 @@
 //    units you can use:  g, kg, ml, l, tsp, tbsp, tin, bunch, pinch
 //    no unit = a count:  { qty: 2, item: "onion", plural: "onions" }
 //    no qty = to taste:  { item: "salt and pepper" }
+//    whole: true         = can't be halved (eggs, tortillas) — rounds up
 //    cupboard: true      = something most kitchens already have
 //                          (the shopping list will treat these separately)
 //
@@ -14,6 +15,7 @@
 //  course: "starter", "main" or "dessert"
 //  main:   "chicken", "beef", "pork", "fish" (or leave out)
 //  veg:    true if vegetarian
+//  bake:   true for baking — made in whole batches, not scaled down
 // =============================================================
 
 const RECIPES = [
@@ -26,7 +28,7 @@ const RECIPES = [
       { qty: 1, item: "ciabatta loaf", plural: "ciabatta loaves" },
       { qty: 400, unit: "g", item: "ripe tomatoes" },
       { qty: 0.5, item: "red onion", plural: "red onions" },
-      { qty: 1, item: "garlic clove", plural: "garlic cloves" },
+      { qty: 1, item: "garlic clove", whole: true, plural: "garlic cloves" },
       { qty: 1, unit: "bunch", item: "basil" },
       { qty: 3, unit: "tbsp", item: "olive oil", cupboard: true },
       { qty: 1, unit: "tbsp", item: "balsamic vinegar", cupboard: true },
@@ -34,7 +36,7 @@ const RECIPES = [
     ],
     steps: [
       "Finely chop the tomatoes and red onion. Tear the basil leaves.",
-      "Mix the tomatoes, onion and basil with 2 tbsp of the oil and the balsamic vinegar. Season with salt and pepper.",
+      "Mix the tomatoes, onion and basil with most of the oil and the balsamic vinegar. Season with salt and pepper.",
       "Slice the ciabatta into thick slices and toast or griddle for 2–3 minutes each side until golden.",
       "Cut the garlic clove in half and rub the cut side over the warm toast. Drizzle with the rest of the oil.",
       "Spoon the tomato mix on top and serve straight away."
@@ -83,11 +85,11 @@ const RECIPES = [
     course: "starter", veg: true, serves: 4, prep: 5, cook: 10,
     ingredients: [
       { qty: 400, unit: "g", item: "chestnut mushrooms" },
-      { qty: 3, item: "garlic clove", plural: "garlic cloves" },
+      { qty: 3, item: "garlic clove", whole: true, plural: "garlic cloves" },
       { qty: 30, unit: "g", item: "butter" },
       { qty: 1, unit: "tbsp", item: "olive oil", cupboard: true },
       { qty: 3, unit: "tbsp", item: "crème fraîche" },
-      { qty: 4, item: "slice of sourdough", plural: "slices of sourdough" },
+      { qty: 4, item: "slice of sourdough", whole: true, plural: "slices of sourdough" },
       { qty: 1, unit: "bunch", item: "parsley" },
       { item: "salt and pepper", cupboard: true }
     ],
@@ -109,11 +111,11 @@ const RECIPES = [
       { qty: 4, unit: "tbsp", item: "smooth peanut butter" },
       { qty: 200, unit: "ml", item: "coconut milk" },
       { qty: 1, item: "lime", plural: "limes" },
-      { qty: 8, item: "wooden skewer", plural: "wooden skewers" }
+      { qty: 8, item: "wooden skewer", whole: true, plural: "wooden skewers" }
     ],
     steps: [
       "Soak the skewers in water for 30 minutes so they don't burn.",
-      "Cut the chicken into long thin strips. Mix with 1 tbsp soy sauce, the curry powder and honey. Leave for 30 minutes.",
+      "Cut the chicken into long thin strips. Mix with half the soy sauce, the curry powder and honey. Leave for 30 minutes.",
       "Thread the chicken onto the skewers. Grill or griddle for 8–10 minutes, turning, until cooked through.",
       "For the sauce, warm the peanut butter, coconut milk, the rest of the soy sauce and the juice of the lime in a small pan. Stir until smooth.",
       "Serve the skewers with the sauce for dipping."
@@ -133,7 +135,7 @@ const RECIPES = [
       { qty: 1, unit: "tsp", item: "chilli powder", cupboard: true },
       { qty: 1, unit: "tbsp", item: "olive oil", cupboard: true },
       { qty: 1, item: "lime", plural: "limes" },
-      { qty: 8, item: "flour tortilla", plural: "flour tortillas" },
+      { qty: 8, item: "flour tortilla", whole: true, plural: "flour tortillas" },
       { qty: 150, unit: "ml", item: "soured cream" },
       { qty: 100, unit: "g", item: "cheddar" }
     ],
@@ -153,11 +155,11 @@ const RECIPES = [
       { qty: 1, item: "onion", plural: "onions" },
       { qty: 1, item: "carrot", plural: "carrots" },
       { qty: 1, item: "celery stick", plural: "celery sticks" },
-      { qty: 2, item: "garlic clove", plural: "garlic cloves" },
+      { qty: 2, item: "garlic clove", whole: true, plural: "garlic cloves" },
       { qty: 2, unit: "tin", item: "chopped tomatoes (400 g)" },
       { qty: 2, unit: "tbsp", item: "tomato purée", cupboard: true },
       { qty: 1, unit: "tsp", item: "dried oregano", cupboard: true },
-      { qty: 1, item: "beef stock cube", plural: "beef stock cubes", cupboard: true },
+      { qty: 1, item: "beef stock cube", whole: true, plural: "beef stock cubes", cupboard: true },
       { qty: 1, unit: "tbsp", item: "olive oil", cupboard: true },
       { qty: 400, unit: "g", item: "spaghetti" },
       { qty: 40, unit: "g", item: "parmesan" }
@@ -204,21 +206,21 @@ const RECIPES = [
       { qty: 500, unit: "g", item: "beef mince" },
       { qty: 1, item: "onion", plural: "onions" },
       { qty: 1, item: "red pepper", plural: "red peppers" },
-      { qty: 2, item: "garlic clove", plural: "garlic cloves" },
+      { qty: 2, item: "garlic clove", whole: true, plural: "garlic cloves" },
       { qty: 1, unit: "tsp", item: "chilli powder", cupboard: true },
       { qty: 1, unit: "tsp", item: "ground cumin", cupboard: true },
       { qty: 1, unit: "tsp", item: "smoked paprika", cupboard: true },
       { qty: 1, unit: "tin", item: "chopped tomatoes (400 g)" },
       { qty: 1, unit: "tin", item: "kidney beans (400 g)" },
       { qty: 2, unit: "tbsp", item: "tomato purée", cupboard: true },
-      { qty: 1, item: "beef stock cube", plural: "beef stock cubes", cupboard: true },
+      { qty: 1, item: "beef stock cube", whole: true, plural: "beef stock cubes", cupboard: true },
       { qty: 1, unit: "tbsp", item: "olive oil", cupboard: true },
       { qty: 300, unit: "g", item: "long-grain rice" }
     ],
     steps: [
       "Chop the onion, pepper and garlic. Heat the oil in a large pan and cook them for 5 minutes.",
       "Add the mince and brown it. Stir in the chilli powder, cumin and paprika and cook for 1 minute.",
-      "Add the tomatoes, tomato purée, crumbled stock cube and 200 ml water. Simmer for 20 minutes.",
+      "Add the tomatoes, tomato purée, crumbled stock cube and a splash of water. Simmer for 20 minutes.",
       "Drain and rinse the kidney beans, add them to the pan and simmer for 10 more minutes.",
       "Meanwhile, cook the rice following the pack instructions. Serve the chilli on the rice."
     ]
@@ -249,18 +251,18 @@ const RECIPES = [
     id: "salmon-traybake", name: "Lemon salmon traybake", emoji: "🐟",
     course: "main", main: "fish", serves: 4, prep: 10, cook: 35, oven: 200,
     ingredients: [
-      { qty: 4, item: "salmon fillet", plural: "salmon fillets" },
+      { qty: 4, item: "salmon fillet", whole: true, plural: "salmon fillets" },
       { qty: 750, unit: "g", item: "new potatoes" },
       { qty: 250, unit: "g", item: "cherry tomatoes" },
       { qty: 200, unit: "g", item: "tenderstem broccoli" },
-      { qty: 2, item: "garlic clove", plural: "garlic cloves" },
+      { qty: 2, item: "garlic clove", whole: true, plural: "garlic cloves" },
       { qty: 1, item: "lemon", plural: "lemons" },
       { qty: 2, unit: "tbsp", item: "olive oil", cupboard: true },
       { item: "salt and pepper", cupboard: true }
     ],
     steps: [
       "Heat the oven to {oven}.",
-      "Halve the potatoes, toss with 1 tbsp oil and some salt and pepper in a large roasting tin. Roast for 20 minutes.",
+      "Halve the potatoes, toss with half the oil and some salt and pepper in a large roasting tin. Roast for 20 minutes.",
       "Add the broccoli, tomatoes and sliced garlic to the tin and drizzle with the rest of the oil.",
       "Sit the salmon on top and lay thin lemon slices over each fillet.",
       "Roast for 12–15 minutes until the salmon flakes easily."
@@ -270,9 +272,9 @@ const RECIPES = [
     id: "sausage-casserole", name: "Sausage and bean casserole", emoji: "🌭",
     course: "main", main: "pork", serves: 4, prep: 10, cook: 40,
     ingredients: [
-      { qty: 8, item: "pork sausage", plural: "pork sausages" },
+      { qty: 8, item: "pork sausage", whole: true, plural: "pork sausages" },
       { qty: 1, item: "onion", plural: "onions" },
-      { qty: 2, item: "garlic clove", plural: "garlic cloves" },
+      { qty: 2, item: "garlic clove", whole: true, plural: "garlic cloves" },
       { qty: 1, unit: "tsp", item: "smoked paprika", cupboard: true },
       { qty: 1, unit: "tin", item: "chopped tomatoes (400 g)" },
       { qty: 1, unit: "tin", item: "butter beans (400 g)" },
@@ -298,7 +300,7 @@ const RECIPES = [
       { qty: 1, item: "red pepper", plural: "red peppers" },
       { qty: 1, item: "head of broccoli", plural: "heads of broccoli" },
       { qty: 4, item: "spring onion", plural: "spring onions" },
-      { qty: 2, item: "garlic clove", plural: "garlic cloves" },
+      { qty: 2, item: "garlic clove", whole: true, plural: "garlic cloves" },
       { qty: 1, item: "thumb-sized piece of ginger", plural: "thumb-sized pieces of ginger" },
       { qty: 3, unit: "tbsp", item: "soy sauce", cupboard: true },
       { qty: 2, unit: "tbsp", item: "sweet chilli sauce" },
@@ -319,7 +321,7 @@ const RECIPES = [
       { qty: 300, unit: "g", item: "risotto rice" },
       { qty: 300, unit: "g", item: "chestnut mushrooms" },
       { qty: 1, item: "onion", plural: "onions" },
-      { qty: 2, item: "garlic clove", plural: "garlic cloves" },
+      { qty: 2, item: "garlic clove", whole: true, plural: "garlic cloves" },
       { qty: 1.2, unit: "l", item: "vegetable stock" },
       { qty: 125, unit: "ml", item: "white wine (optional)" },
       { qty: 40, unit: "g", item: "butter" },
@@ -344,7 +346,7 @@ const RECIPES = [
       { qty: 400, unit: "ml", item: "coconut milk" },
       { qty: 200, unit: "g", item: "baby spinach" },
       { qty: 1, item: "onion", plural: "onions" },
-      { qty: 3, item: "garlic clove", plural: "garlic cloves" },
+      { qty: 3, item: "garlic clove", whole: true, plural: "garlic cloves" },
       { qty: 1, item: "thumb-sized piece of ginger", plural: "thumb-sized pieces of ginger" },
       { qty: 2, unit: "tbsp", item: "medium curry paste" },
       { qty: 1, unit: "tbsp", item: "vegetable oil", cupboard: true },
@@ -382,12 +384,12 @@ const RECIPES = [
     ]
   },
   {
-    id: "brownies", name: "Chocolate brownies", emoji: "🍫",
+    id: "brownies", name: "Chocolate brownies", emoji: "🍫", bake: true,
     course: "dessert", veg: true, serves: 12, prep: 15, cook: 25, oven: 180,
     ingredients: [
       { qty: 185, unit: "g", item: "dark chocolate" },
       { qty: 185, unit: "g", item: "butter" },
-      { qty: 3, item: "large egg", plural: "large eggs" },
+      { qty: 3, item: "large egg", whole: true, plural: "large eggs" },
       { qty: 275, unit: "g", item: "caster sugar" },
       { qty: 85, unit: "g", item: "plain flour", cupboard: true },
       { qty: 40, unit: "g", item: "cocoa powder" }
@@ -406,7 +408,7 @@ const RECIPES = [
     ingredients: [
       { qty: 400, unit: "g", item: "strawberries" },
       { qty: 300, unit: "ml", item: "double cream" },
-      { qty: 4, item: "meringue nest", plural: "meringue nests" },
+      { qty: 4, item: "meringue nest", whole: true, plural: "meringue nests" },
       { qty: 1, unit: "tbsp", item: "icing sugar", cupboard: true }
     ],
     steps: [
@@ -438,7 +440,7 @@ const RECIPES = [
     course: "dessert", veg: true, serves: 4, prep: 5, cook: 20,
     ingredients: [
       { qty: 100, unit: "g", item: "plain flour", cupboard: true },
-      { qty: 2, item: "large egg", plural: "large eggs" },
+      { qty: 2, item: "large egg", whole: true, plural: "large eggs" },
       { qty: 300, unit: "ml", item: "milk" },
       { qty: 1, unit: "tbsp", item: "vegetable oil", cupboard: true },
       { qty: 1, item: "lemon", plural: "lemons" },
@@ -448,7 +450,7 @@ const RECIPES = [
       "Whisk the flour, eggs, milk and a pinch of salt into a smooth batter.",
       "Heat a frying pan on a medium heat and wipe it with a little oil.",
       "Pour in a small ladle of batter and swirl to cover the base. Cook for 1 minute until golden underneath, then flip and cook for 30 seconds.",
-      "Repeat with the rest of the batter (it makes about 8).",
+      "Repeat with the rest of the batter (4 people's worth makes about 8).",
       "Serve with a squeeze of lemon and a sprinkle of sugar."
     ]
   }
