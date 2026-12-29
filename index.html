@@ -162,6 +162,28 @@
   /* Home */
   .brandlink { color: inherit; text-decoration: none; }
   .options { display: grid; gap: 12px; margin-top: 6px; }
+  /* Home */
+  .intro { font-size: 16px; line-height: 1.5; color: var(--ink); margin: 2px 0 14px; max-width: 560px; }
+  .how { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 18px; padding: 0; list-style: none; }
+  .how li { display: flex; align-items: center; gap: 8px; background: var(--soft); border-radius: 999px; padding: 6px 12px 6px 6px; font-size: 13px; font-weight: 600; }
+  .how .n { width: 22px; height: 22px; border-radius: 50%; background: var(--green); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+  .homecards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+  .homecard { border: 0; border-radius: var(--radius); padding: 0; text-align: left; font: inherit; color: var(--ink); cursor: pointer; overflow: hidden; background: var(--card); box-shadow: var(--shadow); display: flex; flex-direction: column; transition: transform .12s; }
+  .homecard:hover { transform: translateY(-3px); }
+  .homecard .art { height: 132px; display: flex; align-items: center; justify-content: center; position: relative; background: var(--main); }
+  .homecard.plan .art { background: var(--starter); }
+  .homecard .art .dish { width: 100px; height: 100px; margin: 0 -14px; }
+  .homecard .art .dish svg { width: 100%; height: 100%; }
+  .homecard .art .dish.mid { width: 118px; height: 118px; position: relative; z-index: 1; }
+  .homecard .body { padding: 14px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .homecard .t { font-family: var(--hand); font-size: 36px; line-height: 1; }
+  .homecard .d { font-size: 14px; color: var(--muted); line-height: 1.45; }
+  .homecard .go { margin-top: auto; padding-top: 10px; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; color: var(--green); font-size: 15px; }
+  .weekstrip { display: flex; gap: 6px; }
+  .weekstrip span { width: 34px; height: 48px; border-radius: 10px; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 10px; font-weight: 700; color: var(--muted); gap: 4px; }
+  .weekstrip span i { width: 14px; height: 14px; border-radius: 50%; background: var(--soft); display: block; }
+  .weekstrip span.on i { background: var(--green); }
+  .homefoot { text-align: center; font-size: 13px; color: var(--muted); margin-top: 18px; }
   .option {
     display: flex; align-items: center; gap: 16px; border: 0; border-radius: var(--radius);
     padding: 18px 20px; text-align: left; font: inherit; color: var(--ink); cursor: pointer;
@@ -192,16 +214,46 @@
   .meal .mname { flex: 1; border: 0; background: none; text-align: left; font: inherit; font-weight: 700; color: var(--ink); cursor: pointer; padding: 6px 0; }
   .meal .mname small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
   .meal .remove { border: 0; background: rgba(255,255,255,.7); width: 36px; height: 36px; border-radius: 50%; font-size: 18px; color: var(--muted); cursor: pointer; flex-shrink: 0; }
+  .meal.new, .pill.new { animation: flash 1.6s ease-out; }
+  /* Plan: week at a glance */
+  .planhead { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; }
+  .planhead h2 { font-family: var(--hand); font-size: 44px; line-height: 1; margin: 0; }
+  .smallbtn { border: 0; background: var(--soft); color: var(--green); border-radius: 999px; padding: 8px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .planinfo { font-size: 13px; color: var(--muted); margin: 6px 0 8px; }
+  .peoplechip { border: 0; background: var(--main); color: var(--ink); border-radius: 999px; padding: 8px 13px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .peoplebox { background: var(--card); border-radius: var(--radius); padding: 14px 16px; margin-top: 10px; box-shadow: var(--shadow); }
+  .week { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+  .prow { display: flex; align-items: center; gap: 12px; background: var(--card); border-radius: 18px; padding: 8px 10px 8px 12px; min-height: 64px; box-shadow: 0 4px 14px rgba(38,51,42,.06); }
+  .pdate { width: 42px; text-align: center; flex-shrink: 0; }
+  .pdate .dow { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .pdate .num { font-family: var(--hand); font-size: 30px; line-height: .9; }
+  .prow.today .pdate .dow, .prow.today .pdate .num { color: var(--green); }
+  .pmeals { flex: 1; display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .pempty { font-size: 13px; color: #9aa59c; }
+  .pill { display: flex; align-items: center; gap: 6px; background: var(--main); border-radius: 12px; padding: 3px 3px 3px 3px; min-width: 0; }
+  .pill.starter { background: var(--starter); }
+  .pill.dessert { background: var(--dessert); }
+  .pill .ppic { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .pill .ppic svg { width: 100%; height: 100%; }
+  .pill .pname { flex: 1; min-width: 0; border: 0; background: none; text-align: left; font: inherit; font-size: 13px; font-weight: 700; color: var(--ink); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 6px 0; }
+  .pill .px { border: 0; background: rgba(255,255,255,.75); width: 28px; height: 28px; border-radius: 50%; font-size: 15px; color: var(--muted); cursor: pointer; flex-shrink: 0; }
+  .padd { width: 44px; height: 44px; border-radius: 50%; border: 2px dashed #c9d3c3; background: none; color: var(--green); font-size: 22px; cursor: pointer; flex-shrink: 0; }
+  .startagain { display: block; margin: 14px auto 0; border: 0; background: none; color: var(--muted); font-size: 13px; text-decoration: underline; cursor: pointer; }
+  .planbar { position: fixed; left: 0; right: 0; bottom: 0; background: var(--bg); box-shadow: 0 -6px 16px rgba(38,51,42,.06); padding: 12px 18px 16px; z-index: 5; }
+  .planbar .btn { width: 100%; max-width: 724px; display: flex; margin: 0 auto; }
+  .planbar .btn:disabled { background: #c9d3c3; cursor: default; }
+  .planspace { height: 90px; }
+  @keyframes flash { 0%, 30% { box-shadow: 0 0 0 3px var(--green); } 100% { box-shadow: 0 0 0 0 transparent; } }
   .addmeal { width: 100%; border: 2px dashed #d5dccf; background: none; border-radius: 16px; padding: 11px; font: inherit; font-weight: 700; color: var(--green); cursor: pointer; }
   .toast {
-    position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff;
+    position: fixed; left: 50%; bottom: 96px; z-index: 10; transform: translateX(-50%); white-space: nowrap; max-width: 92vw; overflow: hidden; text-overflow: ellipsis; background: var(--ink); color: #fff;
     padding: 11px 18px; border-radius: 999px; font-size: 14px; font-weight: 600; box-shadow: var(--shadow);
   }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <a class="all-projects" href="https://scentlessalgar.github.io/">← All projects</a>
+  <a class="all-projects" id="allProjects" href="https://scentlessalgar.github.io/">← All projects</a>
   <header>
     <div><div class="hello" id="hello">Hello</div><h1 class="brand"><a class="brandlink" href="#/">Lettuce <span>Eat</span></a></h1></div>
     <div class="units" role="group" aria-label="Units">
@@ -233,7 +285,7 @@ const state = {
 // Greeting by time of day
 const hr = new Date().getHours();
 document.getElementById("hello").textContent = hr < 12 ? "Good morning" : hr < 18 ? "Good afternoon" : "Good evening";
-function pic(r) { return (typeof DISH_ART !== "undefined" && DISH_ART[r.id]) || r.emoji; }
+function pic(r) { return (typeof dishArt === "function" && dishArt(r)) || r.emoji; }
 
 
 // ---------- Number formatting ----------
@@ -338,7 +390,9 @@ function peopleText() {
 // First match wins, so more specific words come first.
 const ICONS = [
   ["dried apricot", "🍑"], ["vinegar", "🍶"], ["fish sauce", "🍶"], ["chickpea", "🫘"], ["pineapple", "🍍"],
-  ["butternut squash", "🎃"], ["ground ", "🧂"], ["dried ", "🧂"], ["chilli powder", "🧂"], ["chilli flakes", "🧂"],
+  ["butternut squash", "🎃"], ["chocolate chips", "🍫"], ["tortilla chips", "🌽"], ["cream cheese", "🧀"], ["gruyère", "🧀"], ["jalapeño", "🌶️"], ["passion fruit", "🥭"],
+  ["coffee", "☕"], ["vanilla", "🍶"], ["bicarbonate", "🧂"], ["golden syrup", "🍯"], ["caramel", "🍯"], ["jam", "🍓"],
+  ["ground ", "🧂"], ["dried ", "🧂"], ["chilli powder", "🧂"], ["chilli flakes", "🧂"],
   ["coconut", "🥥"], ["peanut", "🥜"], ["cashew", "🥜"], ["curry paste", "🫙"], ["curry sauce", "🫙"], ["paste", "🫙"],
   ["stock", "🍲"], ["chicken", "🍗"], ["lamb", "🍖"], ["gammon", "🍖"], ["ham", "🍖"],
   ["bacon", "🥓"], ["lardons", "🥓"], ["chorizo", "🌭"], ["sausage", "🌭"],
@@ -363,7 +417,9 @@ const ICONS = [
   ["rice", "🍚"], ["spaghetti", "🍝"], ["linguine", "🍝"], ["penne", "🍝"], ["fusilli", "🍝"], ["macaroni", "🍝"],
   ["tagliatelle", "🍝"], ["pappardelle", "🍝"], ["lasagne", "🍝"], ["cannelloni", "🍝"], ["gnocchi", "🍝"],
   ["noodle", "🍜"], ["couscous", "🌾"], ["lentil", "🫘"], ["tortilla", "🫓"], ["pitta", "🫓"], ["naan", "🫓"],
-  ["bun", "🍔"], ["pizza", "🍕"], ["pastry", "🥐"], ["breadcrumb", "🍞"],
+  ["baguette", "🥖"], ["pasta", "🍝"], ["melon", "🍈"], ["date", "🌴"], ["banana", "🍌"], ["berries", "🫐"],
+  ["mango", "🥭"], ["kiwi", "🥝"], ["orange", "🍊"], ["grape", "🍇"], ["sultana", "🍇"], ["biscuit", "🍪"], ["sponge", "🍰"],
+  ["bread", "🍞"], ["bun", "🍔"], ["pizza", "🍕"], ["pastry", "🥐"], ["breadcrumb", "🍞"],
   ["ciabatta", "🥖"], ["loaf", "🥖"], ["sourdough", "🍞"], ["flour", "🌾"],
   ["chocolate", "🍫"], ["cocoa", "🍫"], ["honey", "🍯"], ["meringue", "🍥"], ["sugar", "🍬"],
   ["ale", "🍺"], ["wine", "🍷"], ["chickpea", "🫘"], ["bean", "🫘"], ["tofu", "🥢"], ["falafel", "🧆"], ["hummus", "🫙"],
@@ -444,7 +500,7 @@ function renderList() {
   const more = document.getElementById("more");
   if (more) more.onclick = () => { const y = window.scrollY; state.shown += 24; renderList(); window.scrollTo(0, y); };
   app.querySelectorAll("[data-id]").forEach(b => b.onclick = () => {
-    if (picking) { addToPlan(picking, b.dataset.id); location.hash = "#/plan"; }
+    if (picking) { addToPlan(picking, b.dataset.id); focusDay = picking; location.hash = "#/plan"; }
     else location.hash = "#/recipe/" + b.dataset.id;
   });
   if (picking) document.getElementById("cancelPick").onclick = () => { location.hash = "#/plan"; };
@@ -465,7 +521,7 @@ function renderRecipe(r, keepScroll) {
       ${peopleHTML()}
       <div class="note">The recipe makes ${r.serves} portions. You're cooking for ${peopleText()}${state.kids ? " (" + nice(portions()) + " portions)" : ""}.</div>
       ${portions() === 0 ? `<div class="note warn">Add at least one person to see amounts.</div>` : ""}
-      ${r.bake && portions() ? `<div class="note">Bakes don't shrink well, so this makes whole trays: ${batches(r)} tray${batches(r) > 1 ? "s" : ""} of ${r.serves}.${batches(r) > 1 ? " Bake one tray at a time." : ""}</div>` : ""}
+      ${r.bake && portions() ? `<div class="note">Bakes don't shrink well, so this makes whole batches: ${batches(r)} batch${batches(r) > 1 ? "es" : ""} of ${r.serves}.${batches(r) > 1 ? " Bake one batch at a time." : ""}</div>` : ""}
     </div>
     <div class="panel">
       <h3>Ingredients</h3>
@@ -648,23 +704,42 @@ function renderShopList(code) {
 function renderHome() {
   const plan = loadPlan();
   const planned = plan ? Object.values(plan.meals).reduce((n, x) => n + x.length, 0) : 0;
+  const byId = id => RECIPES.find(r => r.id === id);
+  const dish = (id, cls) => { const r = byId(id); return r ? `<span class="dish ${cls || ""}">${pic(r)}</span>` : ""; };
+  // A little week for the plan card: filled dots on days with meals
+  const days = plan ? planDates(plan) : Array.from({ length: 7 }, (_, n) => addDays(isoDate(new Date()), n));
+  const strip = days.slice(0, 7).map((d, i) => {
+    const has = plan ? (plan.meals[d] || []).length > 0 : [0, 1, 3, 4].includes(i);
+    return `<span class="${has ? "on" : ""}">${fromIso(d).toLocaleDateString("en-GB", { weekday: "short" })}<i></i></span>`;
+  }).join("");
   document.getElementById("app").innerHTML = `
-    <div class="options">
-      <button class="option" id="goSearch">
-        <span class="big">🔎</span>
-        <span><span class="t">Find a recipe</span><span class="d">Search by dish or ingredient, set how many it's for, make a list.</span></span>
+    <p class="intro">Pick recipes, say how many you're feeding, and get a shopping list you can tick off or send to someone. Plan a whole week and it all goes on one list.</p>
+    <ol class="how">
+      <li><span class="n">1</span>Choose recipes</li>
+      <li><span class="n">2</span>Set how many</li>
+      <li><span class="n">3</span>Shop with one list</li>
+    </ol>
+    <div class="homecards">
+      <button class="homecard" id="goSearch">
+        <span class="art">${dish("spaghetti-bolognese")}${dish("chicken-tikka-masala", "mid")}${dish("apple-crumble")}</span>
+        <span class="body">
+          <span class="t">Find a recipe</span>
+          <span class="d">Search ${RECIPES.length} starters, mains and desserts by dish or ingredient. Amounts adjust to your household, in metric or imperial.</span>
+          <span class="go">Browse recipes →</span>
+        </span>
       </button>
-      <button class="option o2" id="goPlan">
-        <span class="big">📅</span>
-        <span><span class="t">Plan my week</span><span class="d">${plan
-          ? esc(rangeText(plan)) + " · " + planned + " meal" + (planned === 1 ? "" : "s") + " planned"
-          : "Pick up to 7 days, add meals, get one shopping list."}</span></span>
+      <button class="homecard plan" id="goPlan">
+        <span class="art"><span class="weekstrip">${strip}</span></span>
+        <span class="body">
+          <span class="t">Plan my week</span>
+          <span class="d">${plan
+            ? esc(rangeText(plan)) + " · " + planned + " meal" + (planned === 1 ? "" : "s") + " planned so far."
+            : "Choose up to 7 days, add meals to each day, then make one shopping list for everything."}</span>
+          <span class="go">${plan ? "Carry on planning →" : "Start a plan →"}</span>
+        </span>
       </button>
-      <div class="option o3" aria-disabled="true">
-        <span class="big">🧺</span>
-        <span><span class="soon" style="margin:0 0 6px">Coming soon</span><span class="t">What can I make?</span><span class="d">Tell it what's in your fridge and it suggests a recipe.</span></span>
-      </div>
-    </div>`;
+    </div>
+    <div class="homefoot">Plans and lists are saved on this device.</div>`;
   document.getElementById("goSearch").onclick = () => { location.hash = "#/search"; };
   document.getElementById("goPlan").onclick = () => { location.hash = "#/plan"; };
 }
@@ -696,6 +771,7 @@ function addToPlan(date, id) {
 }
 
 let setup = null;   // the plan being set up (start day and number of days)
+let peopleOpen = false;   // is the "How many for?" box open on the plan?
 function renderPlan(editing) {
   const app = document.getElementById("app");
   const plan = loadPlan();
@@ -736,30 +812,34 @@ function renderPlan(editing) {
   const dates = planDates(plan);
   const all = [];
   dates.forEach(d => (plan.meals[d] || []).forEach(id => { const r = RECIPES.find(x => x.id === id); if (r) all.push({ r: r }); }));
+  const today = isoDate(new Date());
   app.innerHTML = `
     <button class="back" id="back">← Home</button>
-    <div class="listhead">
-      <h2>My plan</h2>
-      <div class="sub">${esc(rangeText(plan))} · ${all.length} meal${all.length === 1 ? "" : "s"}</div>
-      <div class="btnrow" style="margin-top:10px"><button class="btn ghost" id="editDates">Change dates</button><button class="btn ghost" id="clearPlan">Start again</button></div>
+    <div class="planhead"><h2>My plan</h2><button class="smallbtn" id="editDates">Change dates</button></div>
+    <div class="planinfo">${esc(rangeText(plan))} · ${all.length} meal${all.length === 1 ? "" : "s"}</div>
+    <button class="peoplechip" id="peopleToggle" aria-expanded="${peopleOpen}">For ${esc(peopleText())} · ${peopleOpen ? "Done" : "Change"}</button>
+    ${peopleOpen ? `<div class="peoplebox">${peopleHTML()}<div class="note">Every meal in the plan is for ${esc(peopleText())}.</div></div>` : ""}
+    <div class="week">
+    ${dates.map(d => {
+      const dt = fromIso(d), meals = (plan.meals[d] || []).map((id, n) => [RECIPES.find(x => x.id === id), n]).filter(x => x[0]);
+      return `
+      <div class="prow ${d === today ? "today" : ""}" data-day="${d}">
+        <div class="pdate"><div class="dow">${dt.toLocaleDateString("en-GB", { weekday: "short" })}</div><div class="num">${dt.getDate()}</div></div>
+        <div class="pmeals">
+          ${meals.length ? meals.map(([r, n]) => `
+            <div class="pill ${r.course}">
+              <span class="ppic">${pic(r)}</span>
+              <button class="pname" data-open="${r.id}">${esc(r.name)}</button>
+              <button class="px" data-remove="${d}:${n}" aria-label="Remove ${esc(r.name)}">×</button>
+            </div>`).join("") : `<span class="pempty">${d === today ? "Nothing planned today" : "Nothing planned"}</span>`}
+        </div>
+        <button class="padd" data-add="${d}" aria-label="Add a meal to ${esc(dayName(d, true))}">+</button>
+      </div>`; }).join("")}
     </div>
-    <div class="panel">
-      <h3>How many for?</h3>
-      ${peopleHTML()}
-      <div class="note">Every meal in the plan is for ${esc(peopleText())}.</div>
-    </div>
-    ${dates.map(d => `
-      <div class="day">
-        <h4>${esc(dayName(d, true))}</h4>
-        ${(plan.meals[d] || []).map((id, n) => { const r = RECIPES.find(x => x.id === id); return r ? `
-          <div class="meal ${r.course}">
-            <div class="mpic">${pic(r)}</div>
-            <button class="mname" data-open="${r.id}">${esc(r.name)}<small>${COURSE_NAME[r.course]} · ${mins(r)} min</small></button>
-            <button class="remove" data-remove="${d}:${n}" aria-label="Remove ${esc(r.name)}">×</button>
-          </div>` : ""; }).join("")}
-        <button class="addmeal" data-add="${d}">+ Add a meal</button>
-      </div>`).join("")}
-    ${all.length ? `<button class="btn full" id="weekList">🛒 Make shopping list for the plan</button>` : `<div class="note">Add some meals, then make one shopping list for the lot.</div>`}`;
+    <button class="startagain" id="clearPlan">Start a new plan</button>
+    <div class="planspace"></div>
+    <div class="planbar"><button class="btn" id="weekList" ${all.length ? "" : "disabled"}>${all.length ? "🛒 Make shopping list · " + all.length + " meal" + (all.length === 1 ? "" : "s") : "Add meals to make a shopping list"}</button></div>`;
+  document.getElementById("peopleToggle").onclick = () => { peopleOpen = !peopleOpen; const y = window.scrollY; renderPlan(); window.scrollTo(0, y); };
   document.getElementById("back").onclick = () => { location.hash = "#/"; };
   document.getElementById("editDates").onclick = () => { setup = null; renderPlan(true); };
   document.getElementById("clearPlan").onclick = () => {
@@ -777,21 +857,35 @@ function renderPlan(editing) {
   });
   bindPeople(() => { const y = window.scrollY; renderPlan(); window.scrollTo(0, y); });
   const wl = document.getElementById("weekList");
-  if (wl) wl.onclick = () => { location.hash = "#/list?d=" + packList(buildList(all, "Plan for " + rangeText(plan).split(" · ")[0], null, true)); };
+  if (wl && all.length) wl.onclick = () => { location.hash = "#/list?d=" + packList(buildList(all, "Plan for " + rangeText(plan).split(" · ")[0], null, true)); };
 }
 
 // ---------- Which screen? (uses the web address, so the Back button works) ----------
+let focusDay = null;   // the day a meal was just added to
 let moves = 0;   // how many screens we've moved through, so Back can step back
 function goBack(fallback) { if (moves > 0) history.back(); else location.hash = fallback; }
 function route() {
   const h = location.hash;
+  const onHome = !/^#\/(list|recipe|search|plan)/.test(h);
+  document.getElementById("allProjects").style.display = onHome ? "" : "none";
   const list = h.match(/^#\/list\?d=([A-Za-z0-9_-]+)/);
   if (list) { renderShopList(list[1]); window.scrollTo(0, 0); return; }
   const m = h.match(/^#\/recipe\/(.+)$/);
   const r = m && RECIPES.find(x => x.id === m[1]);
   if (r) return renderRecipe(r);
   if (h.startsWith("#/search")) { renderList(); window.scrollTo(0, 0); return; }
-  if (h.startsWith("#/plan")) { setup = null; renderPlan(); window.scrollTo(0, 0); return; }
+  if (h.startsWith("#/plan")) {
+    setup = null; renderPlan();
+    // Just added a meal? Go to that day and flash the new meal, instead of the top
+    const day = focusDay && document.querySelector('[data-day="' + focusDay + '"]');
+    focusDay = null;
+    if (day) {
+      const meals = day.querySelectorAll(".pill");
+      if (meals.length) meals[meals.length - 1].classList.add("new");
+      day.scrollIntoView({ block: "center" });
+    } else window.scrollTo(0, 0);
+    return;
+  }
   renderHome();
 }
 

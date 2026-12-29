@@ -122,6 +122,307 @@ const RECIPES = [
     ]
   },
 
+  // ---- More starters ----
+  {
+    id: "tomato-basil-soup", name: "Tomato and basil soup", emoji: "🍅",
+    course: "starter", veg: true, serves: 4, prep: 10, cook: 30,
+    ingredients: [
+      { qty: 1, item: "onion", plural: "onions" },
+      { qty: 2, item: "garlic clove", whole: true, plural: "garlic cloves" },
+      { qty: 1, item: "carrot", plural: "carrots" },
+      { qty: 2, unit: "tin", item: "chopped tomatoes (400 g)" },
+      { qty: 500, unit: "ml", item: "vegetable stock" },
+      { qty: 1, unit: "tsp", item: "caster sugar", cupboard: true },
+      { qty: 1, unit: "bunch", item: "basil" },
+      { qty: 50, unit: "ml", item: "double cream" },
+      { qty: 1, unit: "tbsp", item: "olive oil", cupboard: true },
+      { item: "salt and pepper", cupboard: true }
+    ],
+    steps: [
+      "Chop the onion, garlic and carrot and cook in the oil for 8 minutes until soft.",
+      "Add the tomatoes, stock and sugar and simmer for 20 minutes.",
+      "Add most of the basil and blend until smooth. Season to taste.",
+      "Serve with a swirl of cream and the rest of the basil."
+    ]
+  },
+  {
+    id: "minestrone", name: "Minestrone soup", emoji: "🥣",
+    course: "starter", veg: true, serves: 4, prep: 15, cook: 35,
+    ingredients: [
+      { qty: 1, item: "onion", plural: "onions" },
+      { qty: 1, item: "carrot", plural: "carrots" },
+      { qty: 1, item: "celery stick", plural: "celery sticks" },
+      { qty: 2, item: "garlic clove", whole: true, plural: "garlic cloves" },
+      { qty: 1, item: "courgette", plural: "courgettes" },
+      { qty: 1, unit: "tin", item: "chopped tomatoes (400 g)" },
+      { qty: 1, unit: "l", item: "vegetable stock" },
+      { qty: 75, unit: "g", item: "small pasta shapes" },
+      { qty: 1, unit: "tin", item: "cannellini beans (400 g)" },
+      { qty: 50, unit: "g", item: "baby spinach" },
+      { qty: 30, unit: "g", item: "vegetarian Italian-style hard cheese" },
+      { qty: 1, unit: "tbsp", item: "olive oil", cupboard: true }
+    ],
+    steps: [
+      "Dice the onion, carrot, celery, garlic and courgette and cook in the oil for 10 minutes.",
+      "Add the tomatoes and stock and simmer for 10 minutes.",
+      "Add the pasta and drained beans and simmer for 10 minutes until the pasta is cooked.",
+      "Stir in the spinach and serve with grated cheese."
+    ]
+  },
+  {
+    id: "pea-mint-soup", name: "Pea and mint soup", emoji: "🥣",
+    course: "starter", veg: true, serves: 4, prep: 5, cook: 20,
+    ingredients: [
+      { qty: 1, item: "onion", plural: "onions" },
+      { qty: 25, unit: "g", item: "butter" },
+      { qty: 500, unit: "g", item: "frozen peas" },
+      { qty: 700, unit: "ml", item: "vegetable stock" },
+      { qty: 1, unit: "bunch", item: "mint" },
+      { qty: 4, unit: "tbsp", item: "crème fraîche" },
+      { item: "salt and pepper", cupboard: true }
+    ],
+    steps: [
+      "Chop the onion and cook in the butter for 6 minutes.",
+      "Add the peas and stock, bring to the boil and simmer for 5 minutes.",
+      "Add most of the mint leaves and blend until smooth. Season.",
+      "Serve with a spoonful of crème fraîche and the rest of the mint."
+    ]
+  },
+  {
+    id: "french-onion-soup", name: "French onion soup", emoji: "🧅",
+    course: "starter", serves: 4, prep: 15, cook: 60,
+    ingredients: [
+      { qty: 4, item: "onion", plural: "onions" },
+      { qty: 40, unit: "g", item: "butter" },
+      { qty: 1, unit: "tsp", item: "caster sugar", cupboard: true },
+      { qty: 1, unit: "tbsp", item: "plain flour", cupboard: true },
+      { qty: 150, unit: "ml", item: "white wine" },
+      { qty: 1, unit: "l", item: "beef stock" },
+      { qty: 2, item: "thyme sprig", plural: "thyme sprigs" },
+      { qty: 0.5, item: "baguette", plural: "baguettes" },
+      { qty: 100, unit: "g", item: "Gruyère" }
+    ],
+    steps: [
+      "Thinly slice the onions. Cook slowly in the butter with the sugar for 35–40 minutes until deep golden.",
+      "Stir in the flour, then the wine, stock and thyme. Simmer for 20 minutes.",
+      "Slice and toast the baguette, then top with grated Gruyère.",
+      "Ladle the soup into bowls, float the cheese toasts on top and grill until bubbling."
+    ]
+  },
+  {
+    id: "caprese-salad", name: "Tomato and mozzarella salad", emoji: "🍅",
+    course: "starter", veg: true, serves: 4, prep: 10, cook: 0,
+    ingredients: [
+      { qty: 4, item: "ripe tomato", plural: "ripe tomatoes" },
+      { qty: 2, item: "mozzarella ball", whole: true, plural: "mozzarella balls" },
+      { qty: 1, unit: "bunch", item: "basil" },
+      { qty: 3, unit: "tbsp", item: "olive oil", cupboard: true },
+      { qty: 1, unit: "tbsp", item: "balsamic vinegar", cupboard: true },
+      { item: "salt and pepper", cupboard: true }
+    ],
+    steps: [
+      "Slice the tomatoes and mozzarella.",
+      "Arrange them on a plate, overlapping, with basil leaves in between.",
+      "Drizzle with the oil and balsamic vinegar and season with salt and pepper."
+    ]
+  },
+  {
+    id: "garlic-bread", name: "Cheesy garlic bread", emoji: "🥖",
+    course: "starter", veg: true, serves: 4, prep: 10, cook: 12, oven: 200,
+    ingredients: [
+      { qty: 1, item: "baguette", plural: "baguettes" },
+      { qty: 75, unit: "g", item: "butter" },
+      { qty: 3, item: "garlic clove", whole: true, plural: "garlic cloves" },
+      { qty: 1, unit: "bunch", item: "parsley" },
+      { qty: 1, item: "mozzarella ball", whole: true, plural: "mozzarella balls" }
+    ],
+    steps: [
+      "Heat the oven to {oven}. Mix the soft butter with the crushed garlic and chopped parsley.",
+      "Cut the baguette into thick slices without cutting all the way through.",
+      "Spread the garlic butter between the slices and tuck in torn mozzarella.",
+      "Wrap in foil and bake for 10 minutes, then open the foil for 2–3 minutes to crisp."
+    ]
+  },
+  {
+    id: "halloumi-skewers", name: "Halloumi and vegetable skewers", emoji: "🍢",
+    course: "starter", veg: true, serves: 4, prep: 15, cook: 10,
+    ingredients: [
+      { qty: 250, unit: "g", item: "halloumi" },
+      { qty: 1, item: "red pepper", plural: "red peppers" },
+      { qty: 1, item: "courgette", plural: "courgettes" },
+      { qty: 1, item: "red onion", plural: "red onions" },
+      { qty: 1, item: "lemon", plural: "lemons" },
+      { qty: 2, unit: "tbsp", item: "olive oil", cupboard: true },
+      { qty: 1, unit: "tsp", item: "dried oregano", cupboard: true },
+      { qty: 100, unit: "g", item: "Greek yoghurt" },
+      { qty: 8, item: "wooden skewer", whole: true, plural: "wooden skewers" }
+    ],
+    steps: [
+      "Soak the skewers in water for 20 minutes. Cut the halloumi, pepper, courgette and onion into chunks.",
+      "Toss with the oil, oregano and lemon zest, then thread onto skewers.",
+      "Griddle or grill for 8–10 minutes, turning, until charred.",
+      "Serve with the yoghurt mixed with a squeeze of lemon."
+    ]
+  },
+  {
+    id: "hummus-pitta", name: "Hummus with warm pitta and crudités", emoji: "🫓",
+    course: "starter", veg: true, serves: 4, prep: 10, cook: 5,
+    ingredients: [
+      { qty: 1, unit: "tin", item: "chickpeas (400 g)" },
+      { qty: 1, item: "garlic clove", whole: true, plural: "garlic cloves" },
+      { qty: 1, item: "lemon", plural: "lemons" },
+      { qty: 3, unit: "tbsp", item: "olive oil", cupboard: true },
+      { qty: 1, unit: "tsp", item: "ground cumin", cupboard: true },
+      { qty: 1, unit: "tsp", item: "smoked paprika", cupboard: true },
+      { qty: 4, item: "pitta bread", whole: true, plural: "pitta breads" },
+      { qty: 2, item: "carrot", plural: "carrots" },
+      { qty: 0.5, item: "cucumber", plural: "cucumbers" },
+      { qty: 1, item: "red pepper", plural: "red peppers" }
+    ],
+    steps: [
+      "Drain the chickpeas, keeping a little of the liquid.",
+      "Blend with the garlic, lemon juice, most of the oil, cumin and a splash of the liquid until smooth.",
+      "Spoon into a bowl, drizzle with the rest of the oil and sprinkle with paprika.",
+      "Warm and slice the pittas, cut the veg into sticks and serve for dipping."
+    ]
+  },
+  {
+    id: "onion-bhajis", name: "Onion bhajis", emoji: "🧅",
+    course: "starter", veg: true, serves: 4, prep: 15, cook: 15,
+    ingredients: [
+      { qty: 2, item: "onion", plural: "onions" },
+      { qty: 100, unit: "g", item: "gram flour" },
+      { qty: 1, unit: "tsp", item: "ground cumin", cupboard: true },
+      { qty: 1, unit: "tsp", item: "ground turmeric", cupboard: true },
+      { qty: 1, unit: "tsp", item: "chilli powder", cupboard: true },
+      { qty: 1, unit: "bunch", item: "coriander" },
+      { qty: 200, unit: "ml", item: "vegetable oil", cupboard: true },
+      { qty: 4, unit: "tbsp", item: "mango chutney" },
+      { qty: 100, unit: "g", item: "natural yoghurt" },
+      { item: "salt and pepper", cupboard: true }
+    ],
+    steps: [
+      "Thinly slice the onions. Mix with the gram flour, spices, chopped coriander and a pinch of salt.",
+      "Add cold water a little at a time to make a thick batter that coats the onions.",
+      "Heat the oil in a deep pan. Fry tablespoons of the mix for 3–4 minutes each side until crisp and golden.",
+      "Drain on kitchen paper and serve with mango chutney and yoghurt."
+    ]
+  },
+  {
+    id: "sticky-chicken-wings", name: "Sticky honey chicken wings", emoji: "🍗",
+    course: "starter", main: "chicken", serves: 4, prep: 10, cook: 40, oven: 200,
+    ingredients: [
+      { qty: 1, unit: "kg", item: "chicken wings" },
+      { qty: 3, unit: "tbsp", item: "honey", cupboard: true },
+      { qty: 3, unit: "tbsp", item: "soy sauce", cupboard: true },
+      { qty: 2, item: "garlic clove", whole: true, plural: "garlic cloves" },
+      { qty: 1, unit: "tsp", item: "smoked paprika", cupboard: true },
+      { qty: 2, item: "spring onion", plural: "spring onions" },
+      { qty: 1, unit: "tbsp", item: "vegetable oil", cupboard: true }
+    ],
+    steps: [
+      "Heat the oven to {oven}. Toss the wings in the oil and paprika and spread on a lined tray.",
+      "Roast for 25 minutes.",
+      "Mix the honey, soy sauce and crushed garlic. Toss the wings in it and roast for 15 minutes more until sticky and cooked through.",
+      "Scatter with sliced spring onions."
+    ]
+  },
+  {
+    id: "loaded-potato-skins", name: "Loaded potato skins", emoji: "🥔",
+    course: "starter", main: "pork", serves: 4, prep: 15, cook: 75, oven: 200,
+    ingredients: [
+      { qty: 4, item: "baking potato", whole: true, plural: "baking potatoes" },
+      { qty: 100, unit: "g", item: "smoked bacon lardons" },
+      { qty: 100, unit: "g", item: "cheddar" },
+      { qty: 100, unit: "ml", item: "soured cream" },
+      { qty: 2, item: "spring onion", plural: "spring onions" },
+      { qty: 1, unit: "tbsp", item: "olive oil", cupboard: true }
+    ],
+    steps: [
+      "Heat the oven to {oven}. Rub the potatoes with oil and bake for 1 hour until soft.",
+      "Fry the lardons until crisp.",
+      "Halve the potatoes, scoop out most of the middle (save it for mash), and fill the skins with bacon and grated cheese.",
+      "Bake for 12–15 minutes until crisp and bubbling. Top with soured cream and spring onions."
+    ]
+  },
+  {
+    id: "nachos", name: "Loaded nachos", emoji: "🧀",
+    course: "starter", veg: true, serves: 4, prep: 10, cook: 10, oven: 200,
+    ingredients: [
+      { qty: 200, unit: "g", item: "tortilla chips" },
+      { qty: 150, unit: "g", item: "cheddar" },
+      { qty: 1, unit: "tin", item: "black beans (400 g)" },
+      { qty: 150, unit: "g", item: "salsa" },
+      { qty: 1, item: "avocado", plural: "avocados" },
+      { qty: 1, item: "lime", plural: "limes" },
+      { qty: 100, unit: "ml", item: "soured cream" },
+      { qty: 2, unit: "tbsp", item: "pickled jalapeños" },
+      { qty: 1, unit: "bunch", item: "coriander" }
+    ],
+    steps: [
+      "Heat the oven to {oven}.",
+      "Spread the chips in an ovenproof dish. Scatter with the drained beans and grated cheese.",
+      "Bake for 8–10 minutes until the cheese melts.",
+      "Mash the avocado with lime juice. Top the nachos with salsa, avocado, soured cream, jalapeños and coriander."
+    ]
+  },
+  {
+    id: "smoked-salmon-crostini", name: "Smoked salmon crostini", emoji: "🐟",
+    course: "starter", main: "fish", serves: 4, prep: 10, cook: 5,
+    ingredients: [
+      { qty: 1, item: "baguette", plural: "baguettes" },
+      { qty: 150, unit: "g", item: "smoked salmon" },
+      { qty: 150, unit: "g", item: "cream cheese" },
+      { qty: 1, item: "lemon", plural: "lemons" },
+      { qty: 1, unit: "bunch", item: "dill" },
+      { qty: 1, unit: "tbsp", item: "olive oil", cupboard: true },
+      { item: "salt and pepper", cupboard: true }
+    ],
+    steps: [
+      "Slice the baguette thinly, brush with oil and toast until golden.",
+      "Mix the cream cheese with lemon zest and some chopped dill.",
+      "Spread on the toasts and top with smoked salmon.",
+      "Finish with a squeeze of lemon, black pepper and the rest of the dill."
+    ]
+  },
+  {
+    id: "melon-parma-ham", name: "Melon and Parma ham", emoji: "🍈",
+    course: "starter", main: "pork", serves: 4, prep: 10, cook: 0,
+    ingredients: [
+      { qty: 1, item: "cantaloupe melon", plural: "cantaloupe melons" },
+      { qty: 120, unit: "g", item: "Parma ham" },
+      { qty: 50, unit: "g", item: "mixed salad leaves" },
+      { qty: 1, unit: "tbsp", item: "olive oil", cupboard: true },
+      { qty: 1, unit: "tbsp", item: "balsamic vinegar", cupboard: true },
+      { item: "salt and pepper", cupboard: true }
+    ],
+    steps: [
+      "Halve the melon, scoop out the seeds and cut into thin wedges, removing the skin.",
+      "Arrange the melon and ham on plates with a few salad leaves.",
+      "Drizzle with the oil and balsamic and add a twist of black pepper."
+    ]
+  },
+  {
+    id: "stuffed-mushrooms", name: "Garlic and cheese stuffed mushrooms", emoji: "🍄",
+    course: "starter", veg: true, serves: 4, prep: 10, cook: 20, oven: 200,
+    ingredients: [
+      { qty: 400, unit: "g", item: "chestnut mushrooms" },
+      { qty: 100, unit: "g", item: "cream cheese" },
+      { qty: 2, item: "garlic clove", whole: true, plural: "garlic cloves" },
+      { qty: 30, unit: "g", item: "panko breadcrumbs" },
+      { qty: 30, unit: "g", item: "vegetarian Italian-style hard cheese" },
+      { qty: 1, unit: "bunch", item: "parsley" },
+      { qty: 1, unit: "tbsp", item: "olive oil", cupboard: true },
+      { qty: 50, unit: "g", item: "mixed salad leaves" }
+    ],
+    steps: [
+      "Heat the oven to {oven}. Pull the stalks out of the mushrooms and chop the stalks finely.",
+      "Mix the stalks with the cream cheese, crushed garlic and chopped parsley. Fill the mushrooms.",
+      "Mix the breadcrumbs and grated cheese, sprinkle on top and drizzle with oil.",
+      "Bake for 18–20 minutes until golden. Serve with salad leaves."
+    ]
+  },
+
   // ---------------- MAINS ----------------
   {
     id: "chicken-fajitas", name: "Chicken fajitas", emoji: "🌯",
@@ -2563,6 +2864,300 @@ const RECIPES = [
       "Pour in a small ladle of batter and swirl to cover the base. Cook for 1 minute until golden underneath, then flip and cook for 30 seconds.",
       "Repeat with the rest of the batter (4 people's worth makes about 8).",
       "Serve with a squeeze of lemon and a sprinkle of sugar."
+    ]
+  },
+
+  // ---- More desserts ----
+  {
+    id: "sticky-toffee-pudding", name: "Sticky toffee pudding", emoji: "🍮",
+    course: "dessert", veg: true, serves: 6, prep: 20, cook: 35, oven: 180,
+    ingredients: [
+      { qty: 200, unit: "g", item: "pitted dates" },
+      { qty: 1, unit: "tsp", item: "bicarbonate of soda", cupboard: true },
+      { qty: 85, unit: "g", item: "butter" },
+      { qty: 140, unit: "g", item: "light brown sugar", cupboard: true },
+      { qty: 2, item: "large egg", whole: true, plural: "large eggs" },
+      { qty: 175, unit: "g", item: "self-raising flour", cupboard: true },
+      { qty: 100, unit: "g", item: "dark brown sugar", cupboard: true },
+      { qty: 200, unit: "ml", item: "double cream" }
+    ],
+    steps: [
+      "Heat the oven to {oven}. Grease a baking dish. Chop the dates, cover with 250 ml of boiling water, stir in the bicarbonate of soda and leave for 10 minutes.",
+      "Beat half the butter with the light brown sugar, then beat in the eggs and fold in the flour. Stir in the dates and their liquid.",
+      "Pour into the dish and bake for 30–35 minutes until firm to the touch.",
+      "For the sauce, melt the rest of the butter with the dark brown sugar and cream and bubble for 3 minutes.",
+      "Pour some sauce over the warm pudding and serve the rest on the side."
+    ]
+  },
+  {
+    id: "chocolate-mousse", name: "Chocolate mousse", emoji: "🍫",
+    course: "dessert", veg: true, serves: 4, prep: 20, cook: 5,
+    ingredients: [
+      { qty: 150, unit: "g", item: "dark chocolate" },
+      { qty: 3, item: "large egg", whole: true, plural: "large eggs" },
+      { qty: 2, unit: "tbsp", item: "caster sugar", cupboard: true },
+      { qty: 150, unit: "ml", item: "double cream" },
+      { qty: 100, unit: "g", item: "raspberries" }
+    ],
+    steps: [
+      "Melt the chocolate in a bowl over a pan of simmering water. Leave to cool a little.",
+      "Separate the eggs. Stir the yolks into the chocolate.",
+      "Whisk the cream until it just holds its shape and fold it in.",
+      "Whisk the egg whites with the sugar until stiff and fold in gently.",
+      "Spoon into glasses and chill for at least 2 hours. Top with raspberries. (Contains raw egg, so not for pregnant women or young children.)"
+    ]
+  },
+  {
+    id: "lemon-drizzle-cake", name: "Lemon drizzle cake", emoji: "🍋", bake: true,
+    course: "dessert", veg: true, serves: 10, prep: 15, cook: 45, oven: 180,
+    ingredients: [
+      { qty: 225, unit: "g", item: "butter" },
+      { qty: 225, unit: "g", item: "caster sugar", cupboard: true },
+      { qty: 4, item: "large egg", whole: true, plural: "large eggs" },
+      { qty: 225, unit: "g", item: "self-raising flour", cupboard: true },
+      { qty: 2, item: "lemon", plural: "lemons" },
+      { qty: 100, unit: "g", item: "icing sugar", cupboard: true }
+    ],
+    steps: [
+      "Heat the oven to {oven}. Line a 2 lb (900 g) loaf tin.",
+      "Beat the soft butter and caster sugar until pale, then beat in the eggs one at a time. Fold in the flour and the zest of both lemons.",
+      "Spoon into the tin and bake for 45 minutes until a skewer comes out clean.",
+      "Mix the lemon juice with the icing sugar and pour over the warm cake while it's still in the tin. Cool before slicing."
+    ]
+  },
+  {
+    id: "victoria-sponge", name: "Victoria sponge", emoji: "🍰", bake: true,
+    course: "dessert", veg: true, serves: 10, prep: 20, cook: 25, oven: 180,
+    ingredients: [
+      { qty: 200, unit: "g", item: "butter" },
+      { qty: 200, unit: "g", item: "caster sugar", cupboard: true },
+      { qty: 4, item: "large egg", whole: true, plural: "large eggs" },
+      { qty: 200, unit: "g", item: "self-raising flour", cupboard: true },
+      { qty: 1, unit: "tsp", item: "baking powder", cupboard: true },
+      { qty: 2, unit: "tbsp", item: "milk" },
+      { qty: 100, unit: "ml", item: "double cream" },
+      { qty: 4, unit: "tbsp", item: "strawberry jam" },
+      { qty: 1, unit: "tbsp", item: "icing sugar", cupboard: true }
+    ],
+    steps: [
+      "Heat the oven to {oven}. Grease and line two 20 cm cake tins.",
+      "Beat the butter, sugar, eggs, flour, baking powder and milk together until smooth.",
+      "Divide between the tins and bake for 20–25 minutes until golden and springy. Cool completely.",
+      "Whip the cream. Spread one cake with jam, then cream, and sandwich with the other.",
+      "Dust with icing sugar."
+    ]
+  },
+  {
+    id: "bread-butter-pudding", name: "Bread and butter pudding", emoji: "🍞",
+    course: "dessert", veg: true, serves: 6, prep: 15, cook: 40, oven: 180,
+    ingredients: [
+      { qty: 8, item: "white bread slice", whole: true, plural: "white bread slices" },
+      { qty: 50, unit: "g", item: "butter" },
+      { qty: 50, unit: "g", item: "sultanas" },
+      { qty: 3, item: "large egg", whole: true, plural: "large eggs" },
+      { qty: 300, unit: "ml", item: "milk" },
+      { qty: 150, unit: "ml", item: "double cream" },
+      { qty: 50, unit: "g", item: "caster sugar", cupboard: true },
+      { qty: 1, unit: "tsp", item: "vanilla extract", cupboard: true },
+      { qty: 1, unit: "pinch", item: "ground nutmeg", cupboard: true }
+    ],
+    steps: [
+      "Heat the oven to {oven}. Butter the bread, cut into triangles and layer in a baking dish with the sultanas.",
+      "Whisk the eggs, milk, cream, sugar and vanilla and pour over the bread. Leave for 15 minutes to soak.",
+      "Grate over the nutmeg.",
+      "Bake for 35–40 minutes until set and golden on top."
+    ]
+  },
+  {
+    id: "rice-pudding", name: "Creamy rice pudding", emoji: "🍚",
+    course: "dessert", veg: true, serves: 4, prep: 5, cook: 120, oven: 150,
+    ingredients: [
+      { qty: 100, unit: "g", item: "pudding rice" },
+      { qty: 50, unit: "g", item: "caster sugar", cupboard: true },
+      { qty: 1, unit: "l", item: "milk" },
+      { qty: 25, unit: "g", item: "butter" },
+      { qty: 1, unit: "pinch", item: "ground nutmeg", cupboard: true },
+      { qty: 4, unit: "tbsp", item: "strawberry jam" }
+    ],
+    steps: [
+      "Heat the oven to {oven}. Butter a baking dish.",
+      "Put the rice and sugar in the dish, pour in the milk and stir. Dot with the rest of the butter and grate over the nutmeg.",
+      "Bake for 2 hours, stirring after the first 30 minutes, until creamy with a golden skin.",
+      "Serve with a spoonful of jam."
+    ]
+  },
+  {
+    id: "banoffee-pie", name: "Banoffee pie", emoji: "🍌", bake: true,
+    course: "dessert", veg: true, serves: 8, prep: 20, cook: 0,
+    ingredients: [
+      { qty: 250, unit: "g", item: "digestive biscuits" },
+      { qty: 100, unit: "g", item: "butter" },
+      { qty: 1, unit: "tin", item: "caramel (397 g tin)" },
+      { qty: 3, item: "banana", plural: "bananas" },
+      { qty: 300, unit: "ml", item: "double cream" },
+      { qty: 20, unit: "g", item: "dark chocolate" }
+    ],
+    steps: [
+      "Crush the biscuits and mix with the melted butter. Press into a 23 cm tart tin and chill for 30 minutes.",
+      "Spread the caramel over the base.",
+      "Slice the bananas over the caramel.",
+      "Whip the cream and spread on top. Grate over the chocolate and chill until serving."
+    ]
+  },
+  {
+    id: "baked-cheesecake", name: "Vanilla cheesecake", emoji: "🍰", bake: true,
+    course: "dessert", veg: true, serves: 10, prep: 20, cook: 50, oven: 160,
+    ingredients: [
+      { qty: 200, unit: "g", item: "digestive biscuits" },
+      { qty: 75, unit: "g", item: "butter" },
+      { qty: 600, unit: "g", item: "cream cheese" },
+      { qty: 150, unit: "g", item: "caster sugar", cupboard: true },
+      { qty: 3, item: "large egg", whole: true, plural: "large eggs" },
+      { qty: 150, unit: "ml", item: "soured cream" },
+      { qty: 1, unit: "tsp", item: "vanilla extract", cupboard: true },
+      { qty: 200, unit: "g", item: "mixed berries" }
+    ],
+    steps: [
+      "Heat the oven to {oven}. Crush the biscuits, mix with the melted butter and press into a lined 20 cm springform tin.",
+      "Beat the cream cheese, sugar, eggs, soured cream and vanilla until smooth. Pour over the base.",
+      "Bake for 45–50 minutes until set at the edges with a slight wobble in the middle.",
+      "Turn off the oven and leave inside with the door ajar to cool, then chill for 4 hours.",
+      "Top with berries to serve."
+    ]
+  },
+  {
+    id: "tiramisu", name: "Tiramisu", emoji: "☕",
+    course: "dessert", veg: true, serves: 6, prep: 25, cook: 0,
+    ingredients: [
+      { qty: 2, unit: "tbsp", item: "instant coffee", cupboard: true },
+      { qty: 250, unit: "g", item: "mascarpone" },
+      { qty: 300, unit: "ml", item: "double cream" },
+      { qty: 75, unit: "g", item: "caster sugar", cupboard: true },
+      { qty: 1, unit: "tsp", item: "vanilla extract", cupboard: true },
+      { qty: 200, unit: "g", item: "sponge fingers" },
+      { qty: 2, unit: "tbsp", item: "cocoa powder" }
+    ],
+    steps: [
+      "Make 300 ml of strong coffee with the instant coffee and boiling water, then cool.",
+      "Whisk the mascarpone, cream, sugar and vanilla until thick.",
+      "Dip half the sponge fingers quickly in the coffee and lay in a dish. Spread over half the cream.",
+      "Repeat with the rest of the fingers and cream.",
+      "Dust with cocoa and chill for at least 4 hours."
+    ]
+  },
+  {
+    id: "fruit-salad", name: "Fresh fruit salad", emoji: "🍓",
+    course: "dessert", veg: true, serves: 4, prep: 15, cook: 0,
+    ingredients: [
+      { qty: 1, item: "mango", plural: "mangoes" },
+      { qty: 2, item: "kiwi fruit", plural: "kiwi fruits" },
+      { qty: 2, item: "orange", plural: "oranges" },
+      { qty: 250, unit: "g", item: "strawberries" },
+      { qty: 150, unit: "g", item: "seedless grapes" },
+      { qty: 1, item: "lime", plural: "limes" },
+      { qty: 1, unit: "bunch", item: "mint" },
+      { qty: 150, unit: "g", item: "Greek yoghurt" }
+    ],
+    steps: [
+      "Peel and chop the mango, kiwis and oranges. Halve the strawberries and grapes.",
+      "Mix everything in a bowl with the lime juice.",
+      "Scatter with torn mint leaves.",
+      "Serve with Greek yoghurt."
+    ]
+  },
+  {
+    id: "chocolate-chip-cookies", name: "Chocolate chip cookies", emoji: "🍪", bake: true,
+    course: "dessert", veg: true, serves: 16, prep: 15, cook: 12, oven: 180,
+    ingredients: [
+      { qty: 125, unit: "g", item: "butter" },
+      { qty: 100, unit: "g", item: "light brown sugar", cupboard: true },
+      { qty: 75, unit: "g", item: "caster sugar", cupboard: true },
+      { qty: 1, item: "large egg", whole: true, plural: "large eggs" },
+      { qty: 1, unit: "tsp", item: "vanilla extract", cupboard: true },
+      { qty: 200, unit: "g", item: "plain flour", cupboard: true },
+      { qty: 0.5, unit: "tsp", item: "bicarbonate of soda", cupboard: true },
+      { qty: 150, unit: "g", item: "chocolate chips" }
+    ],
+    steps: [
+      "Heat the oven to {oven}. Line two baking trays.",
+      "Beat the soft butter with both sugars, then beat in the egg and vanilla.",
+      "Stir in the flour and bicarbonate of soda, then the chocolate chips.",
+      "Roll into 16 balls, space out on the trays and flatten slightly.",
+      "Bake for 10–12 minutes until golden at the edges but soft in the middle. Cool on the tray."
+    ]
+  },
+  {
+    id: "strawberry-trifle", name: "Strawberry trifle", emoji: "🍓",
+    course: "dessert", veg: true, serves: 6, prep: 25, cook: 0,
+    ingredients: [
+      { qty: 150, unit: "g", item: "sponge fingers" },
+      { qty: 4, unit: "tbsp", item: "strawberry jam" },
+      { qty: 400, unit: "g", item: "strawberries" },
+      { qty: 500, unit: "ml", item: "ready-made custard" },
+      { qty: 300, unit: "ml", item: "double cream" },
+      { qty: 1, unit: "tbsp", item: "icing sugar", cupboard: true }
+    ],
+    steps: [
+      "Spread the sponge fingers with jam and lay in a glass bowl.",
+      "Slice most of the strawberries and scatter over.",
+      "Pour the custard on top.",
+      "Whip the cream with the icing sugar and spread over the custard.",
+      "Top with the rest of the strawberries and chill for 1 hour."
+    ]
+  },
+  {
+    id: "pavlova", name: "Berry pavlova", emoji: "🍓",
+    course: "dessert", veg: true, serves: 8, prep: 20, cook: 75, oven: 120,
+    ingredients: [
+      { qty: 4, item: "large egg", whole: true, plural: "large eggs" },
+      { qty: 225, unit: "g", item: "caster sugar", cupboard: true },
+      { qty: 1, unit: "tsp", item: "cornflour", cupboard: true },
+      { qty: 1, unit: "tsp", item: "white wine vinegar", cupboard: true },
+      { qty: 300, unit: "ml", item: "double cream" },
+      { qty: 300, unit: "g", item: "mixed berries" },
+      { qty: 1, item: "passion fruit", plural: "passion fruits" }
+    ],
+    steps: [
+      "Heat the oven to {oven}. Separate the eggs (use the yolks for something else).",
+      "Whisk the whites until stiff, then add the sugar a spoonful at a time until thick and glossy. Fold in the cornflour and vinegar.",
+      "Spread into a 20 cm circle on a lined tray and bake for 1¼ hours. Turn off the oven and leave inside to cool.",
+      "Whip the cream and spread on the meringue. Top with the berries and passion fruit."
+    ]
+  },
+  {
+    id: "mango-passion-fool", name: "Mango and passion fruit fool", emoji: "🥭",
+    course: "dessert", veg: true, serves: 4, prep: 15, cook: 0,
+    ingredients: [
+      { qty: 2, item: "mango", plural: "mangoes" },
+      { qty: 3, item: "passion fruit", plural: "passion fruits" },
+      { qty: 200, unit: "ml", item: "double cream" },
+      { qty: 200, unit: "g", item: "Greek yoghurt" },
+      { qty: 2, unit: "tbsp", item: "icing sugar", cupboard: true }
+    ],
+    steps: [
+      "Blend one mango until smooth. Dice the other.",
+      "Whip the cream with the icing sugar until soft peaks, then fold in the yoghurt.",
+      "Ripple through the mango purée and most of the passion fruit pulp.",
+      "Spoon into glasses and top with diced mango and the rest of the passion fruit."
+    ]
+  },
+  {
+    id: "treacle-tart", name: "Treacle tart", emoji: "🥧", bake: true,
+    course: "dessert", veg: true, serves: 8, prep: 20, cook: 40, oven: 190,
+    ingredients: [
+      { qty: 1, unit: "pack", item: "ready-rolled shortcrust pastry (320 g)" },
+      { qty: 400, unit: "g", item: "golden syrup" },
+      { qty: 100, unit: "g", item: "panko breadcrumbs" },
+      { qty: 1, item: "lemon", plural: "lemons" },
+      { qty: 1, item: "large egg", whole: true, plural: "large eggs" },
+      { qty: 300, unit: "ml", item: "ready-made custard" }
+    ],
+    steps: [
+      "Heat the oven to {oven}. Line a 23 cm tart tin with the pastry, prick the base and chill for 15 minutes.",
+      "Line with baking paper and baking beans and bake for 15 minutes. Remove the paper and beans.",
+      "Warm the syrup and stir in the breadcrumbs, lemon zest and juice, and the beaten egg.",
+      "Pour into the pastry case and bake for 25 minutes until just set.",
+      "Serve warm with custard."
     ]
   }
 ];
