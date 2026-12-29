@@ -201,7 +201,7 @@
 </head>
 <body>
 <div class="wrap">
-  <a class="all-projects" href="/">← All projects</a>
+  <a class="all-projects" href="https://scentlessalgar.github.io/">← All projects</a>
   <header>
     <div><div class="hello" id="hello">Hello</div><h1 class="brand"><a class="brandlink" href="#/">Lettuce <span>Eat</span></a></h1></div>
     <div class="units" role="group" aria-label="Units">
@@ -226,7 +226,8 @@ const state = {
   kids: Number(load("le-kids", "0")),
   search: "",
   course: "all",
-  main: "all"
+  main: "all",
+  shown: 24          // how many search results to show before "Show more"
 };
 
 // Greeting by time of day
@@ -336,23 +337,40 @@ function peopleText() {
 // ---------- Ingredient icons ----------
 // First match wins, so more specific words come first.
 const ICONS = [
-  ["coconut", "🥥"], ["peanut", "🥜"], ["curry paste", "🫙"], ["stock", "🍲"],
-  ["chicken", "🍗"], ["mince", "🥩"], ["pork fillet", "🥩"], ["sausage", "🌭"],
-  ["salmon", "🐟"], ["prawn", "🦐"], ["egg noodle", "🍜"], ["egg", "🥚"],
-  ["cheddar", "🧀"], ["parmesan", "🧀"], ["cheese", "🧀"], ["butter bean", "🫘"], ["butter", "🧈"],
-  ["custard", "🍮"], ["milk", "🥛"], ["cream", "🥛"], ["crème", "🥛"],
-  ["garlic", "🧄"], ["onion", "🧅"], ["carrot", "🥕"], ["celery", "🥬"], ["leek", "🥬"],
-  ["potato", "🥔"], ["chopped tomatoes", "🥫"], ["tomato purée", "🥫"], ["ketchup", "🥫"], ["tomato", "🍅"],
-  ["chilli powder", "🧂"], ["sweet chilli", "🌶️"], ["pepper (", "🫑"], ["red pepper", "🫑"],
-  ["mushroom", "🍄"], ["lettuce", "🥬"], ["spinach", "🥬"], ["broccoli", "🥦"], ["green bean", "🫛"],
-  ["cucumber", "🥒"], ["lemon", "🍋"], ["lime", "🍋"], ["apple", "🍏"], ["strawberr", "🍓"], ["raspberr", "🍓"],
-  ["ginger", "🫚"], ["basil", "🌿"], ["parsley", "🌿"], ["coriander", "🌿"],
-  ["rice", "🍚"], ["spaghetti", "🍝"], ["noodle", "🍜"], ["tortilla", "🫓"],
+  ["dried apricot", "🍑"], ["vinegar", "🍶"], ["fish sauce", "🍶"], ["chickpea", "🫘"], ["pineapple", "🍍"],
+  ["butternut squash", "🎃"], ["ground ", "🧂"], ["dried ", "🧂"], ["chilli powder", "🧂"], ["chilli flakes", "🧂"],
+  ["coconut", "🥥"], ["peanut", "🥜"], ["cashew", "🥜"], ["curry paste", "🫙"], ["curry sauce", "🫙"], ["paste", "🫙"],
+  ["stock", "🍲"], ["chicken", "🍗"], ["lamb", "🍖"], ["gammon", "🍖"], ["ham", "🍖"],
+  ["bacon", "🥓"], ["lardons", "🥓"], ["chorizo", "🌭"], ["sausage", "🌭"],
+  ["mince", "🥩"], ["steak", "🥩"], ["beef", "🥩"], ["pork", "🥩"],
+  ["salmon", "🐟"], ["cod", "🐟"], ["haddock", "🐟"], ["fish", "🐟"], ["tuna", "🐟"], ["prawn", "🦐"],
+  ["egg noodle", "🍜"], ["egg", "🥚"],
+  ["cheddar", "🧀"], ["parmesan", "🧀"], ["cheese", "🧀"], ["mozzarella", "🧀"], ["feta", "🧀"], ["halloumi", "🧀"],
+  ["ricotta", "🧀"], ["mascarpone", "🧀"], ["paneer", "🧀"],
+  ["butter bean", "🫘"], ["butter", "🧈"], ["custard", "🍮"], ["tzatziki", "🥛"], ["yoghurt", "🥛"],
+  ["milk", "🥛"], ["cream", "🥛"], ["crème", "🥛"],
+  ["garlic", "🧄"], ["onion", "🧅"], ["shallot", "🧅"], ["carrot", "🥕"], ["celery", "🥬"], ["leek", "🥬"],
+  ["sweet potato", "🍠"], ["squash", "🎃"], ["potato", "🥔"], ["chips", "🍟"],
+  ["chopped tomatoes", "🥫"], ["tomato purée", "🥫"], ["passata", "🥫"], ["ketchup", "🥫"], ["tomato", "🍅"],
+  ["sweet chilli", "🌶️"], ["chilli", "🌶️"], ["pepper (", "🫑"], ["red pepper", "🫑"], ["green pepper", "🫑"], ["yellow pepper", "🫑"],
+  ["mushroom", "🍄"], ["aubergine", "🍆"], ["courgette", "🥒"], ["cucumber", "🥒"],
+  ["lettuce", "🥬"], ["spinach", "🥬"], ["kale", "🥬"], ["cabbage", "🥬"], ["pak choi", "🥬"], ["salad", "🥗"],
+  ["broccoli", "🥦"], ["cauliflower", "🥦"], ["green bean", "🫛"], ["mangetout", "🫛"], ["peas", "🫛"], ["beansprout", "🌱"],
+  ["sweetcorn", "🌽"], ["avocado", "🥑"], ["olive", "🫒"],
+  ["lemon", "🍋"], ["lime", "🍋"], ["apple", "🍏"], ["pineapple", "🍍"], ["strawberr", "🍓"], ["raspberr", "🍓"], ["pomegranate", "🍎"],
+  ["ginger", "🫚"], ["basil", "🌿"], ["parsley", "🌿"], ["coriander", "🌿"], ["mint", "🌿"], ["dill", "🌿"],
+  ["rosemary", "🌿"], ["thyme", "🌿"], ["bay leaf", "🌿"],
+  ["rice", "🍚"], ["spaghetti", "🍝"], ["linguine", "🍝"], ["penne", "🍝"], ["fusilli", "🍝"], ["macaroni", "🍝"],
+  ["tagliatelle", "🍝"], ["pappardelle", "🍝"], ["lasagne", "🍝"], ["cannelloni", "🍝"], ["gnocchi", "🍝"],
+  ["noodle", "🍜"], ["couscous", "🌾"], ["lentil", "🫘"], ["tortilla", "🫓"], ["pitta", "🫓"], ["naan", "🫓"],
+  ["bun", "🍔"], ["pizza", "🍕"], ["pastry", "🥐"], ["breadcrumb", "🍞"],
   ["ciabatta", "🥖"], ["loaf", "🥖"], ["sourdough", "🍞"], ["flour", "🌾"],
   ["chocolate", "🍫"], ["cocoa", "🍫"], ["honey", "🍯"], ["meringue", "🍥"], ["sugar", "🍬"],
-  ["wine", "🍷"], ["chickpea", "🫘"], ["bean", "🫘"], ["oil", "🫒"],
-  ["vinegar", "🍶"], ["sauce", "🍶"], ["mayonnaise", "🫙"], ["skewer", "🍢"],
-  ["salt", "🧂"], ["paprika", "🧂"], ["cumin", "🧂"], ["cinnamon", "🧂"], ["oregano", "🧂"], ["powder", "🧂"]
+  ["ale", "🍺"], ["wine", "🍷"], ["chickpea", "🫘"], ["bean", "🫘"], ["tofu", "🥢"], ["falafel", "🧆"], ["hummus", "🫙"],
+  ["oil", "🫒"], ["vinegar", "🍶"], ["sauce", "🍶"], ["mustard", "🫙"], ["mayonnaise", "🫙"], ["chutney", "🫙"],
+  ["salsa", "🫙"], ["pesto", "🫙"], ["skewer", "🍢"],
+  ["salt", "🧂"], ["paprika", "🧂"], ["cumin", "🧂"], ["cinnamon", "🧂"], ["oregano", "🧂"], ["powder", "🧂"],
+  ["masala", "🧂"], ["hanout", "🧂"], ["five-spice", "🧂"], ["peppercorn", "🧂"], ["herbs", "🧂"]
 ];
 function iconFor(item) {
   const t = item.toLowerCase();
@@ -381,7 +399,7 @@ function matches(r) {
 }
 
 const COURSES = [["all", "All"], ["starter", "Starters"], ["main", "Mains"], ["dessert", "Desserts"]];
-const MAINS = [["all", "Any"], ["chicken", "Chicken"], ["beef", "Beef"], ["pork", "Pork"], ["fish", "Fish"], ["veg", "Vegetarian"]];
+const MAINS = [["all", "Any"], ["chicken", "Chicken"], ["beef", "Beef"], ["pork", "Pork"], ["lamb", "Lamb"], ["fish", "Fish"], ["veg", "Vegetarian"]];
 const COURSE_NAME = { starter: "Starter", main: "Main", dessert: "Dessert" };
 
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
@@ -404,24 +422,27 @@ function renderList() {
     <div class="row">${COURSES.map(([k, l]) => `<button class="chip c-${k} ${state.course === k ? "on" : ""}" data-course="${k}">${l}</button>`).join("")}</div>
     <div class="row">${MAINS.map(([k, l]) => `<button class="chip small ${state.main === k ? "on" : ""}" data-main="${k}">${l}</button>`).join("")}</div>
     <div class="count">${found.length} recipe${found.length === 1 ? "" : "s"}</div>
-    ${found.length ? `<div class="grid">${found.map(r => `
+    ${found.length ? `<div class="grid">${found.slice(0, state.shown).map(r => `
       <button class="card ${r.course}" data-id="${r.id}">
         <div class="pic">${pic(r)}</div>
         <div class="name">${esc(r.name)}</div>
         <div class="meta">${COURSE_NAME[r.course]} · ${mins(r)} min</div>
-      </button>`).join("")}</div>`
+      </button>`).join("")}</div>
+      ${found.length > state.shown ? `<div class="btnrow"><button class="btn ghost full" id="more">Show more (${found.length - state.shown} more)</button></div>` : ""}`
       : `<div class="empty">No recipes match. Try a different word or clear a filter.</div>`}
   `;
   const box = document.getElementById("search");
   box.addEventListener("input", e => {
-    state.search = e.target.value;
+    state.search = e.target.value; state.shown = 24;
     const pos = box.selectionStart;
     renderList();
     const again = document.getElementById("search");
     again.focus(); again.setSelectionRange(pos, pos);
   });
-  app.querySelectorAll("[data-course]").forEach(b => b.onclick = () => { state.course = b.dataset.course; renderList(); });
-  app.querySelectorAll("[data-main]").forEach(b => b.onclick = () => { state.main = b.dataset.main; renderList(); });
+  app.querySelectorAll("[data-course]").forEach(b => b.onclick = () => { state.course = b.dataset.course; state.shown = 24; renderList(); });
+  app.querySelectorAll("[data-main]").forEach(b => b.onclick = () => { state.main = b.dataset.main; state.shown = 24; renderList(); });
+  const more = document.getElementById("more");
+  if (more) more.onclick = () => { const y = window.scrollY; state.shown += 24; renderList(); window.scrollTo(0, y); };
   app.querySelectorAll("[data-id]").forEach(b => b.onclick = () => {
     if (picking) { addToPlan(picking, b.dataset.id); location.hash = "#/plan"; }
     else location.hash = "#/recipe/" + b.dataset.id;
@@ -745,7 +766,7 @@ function renderPlan(editing) {
     if (!all.length || confirm("Clear this plan and start again?")) { save("le-plan", "null"); setup = null; renderPlan(); }
   };
   app.querySelectorAll("[data-add]").forEach(b => b.onclick = () => {
-    state.search = ""; state.course = "all"; state.main = "all";   // start the search fresh
+    state.search = ""; state.course = "all"; state.main = "all"; state.shown = 24;   // start the search fresh
     location.hash = "#/search?pick=" + b.dataset.add;
   });
   app.querySelectorAll("[data-open]").forEach(b => b.onclick = () => { location.hash = "#/recipe/" + b.dataset.open; });
